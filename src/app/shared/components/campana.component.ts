@@ -158,7 +158,7 @@ function hace(fecha: string): string {
 })
 export class AvisosComponent {
   readonly servicio = inject(NotificacionService);
-  private readonly popover = inject(PopoverController);
+  private readonly ventana = inject(PopoverController);
   private readonly router = inject(Router);
 
   /** Los que estaban sin leer al abrir el panel se resaltan mientras siga abierto. */
@@ -182,7 +182,7 @@ export class AvisosComponent {
   }
 
   async abrir(a: Aviso): Promise<void> {
-    await this.popover.dismiss();
+    await this.ventana.dismiss();
     if (a.ruta) await this.router.navigateByUrl(a.ruta);
   }
 }
