@@ -72,6 +72,7 @@ export interface Checkin {
   cosas_buenas: string[]; // hasta 3 cosas buenas del día
   factores: string[]; // claves de factores
   creado_en: string;
+  pendiente?: boolean; // guardado sin conexión, aún no llega al servidor
 }
 
 export interface DatosCheckin {
@@ -121,6 +122,7 @@ export interface Evento {
   dificultad: number; // 1 a 3
   completado: boolean;
   creado_en: string;
+  pendiente?: boolean; // guardado sin conexión, aún no llega al servidor
 }
 
 export interface DatosEvento {

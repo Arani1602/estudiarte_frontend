@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import {
   AlertController,
   IonBackButton,
@@ -36,6 +36,7 @@ import { DIFICULTADES, Evento, TIPOS_EVENTO } from '../../core/models/api.models
 import { AvisoService } from '../../core/services/aviso.service';
 import { CelebracionService } from '../../core/services/celebracion.service';
 import { fechaLocal } from '../../core/services/checkin.service';
+import { ColaService } from '../../core/services/cola.service';
 import { EventoService } from '../../core/services/evento.service';
 import { diasHasta, etiquetaDia } from '../../core/utils/fechas';
 import { OlaComponent } from '../../shared/components/ola.component';
@@ -114,6 +115,16 @@ export class AgendaPage {
 
   constructor() {
     addIcons({ add, schoolOutline, documentAttachOutline, easelOutline, bookmarkOutline, refreshOutline });
+
+    // Al terminar de enviar lo guardado sin conexión, se recarga con los datos reales
+    const cola = inject(ColaService);
+    let vistas = cola.sincronizaciones();
+    effect(() => {
+      if (cola.sincronizaciones() !== vistas) {
+        vistas = cola.sincronizaciones();
+        this.cargar();
+      }
+    });
   }
 
   ionViewWillEnter(): void {
@@ -146,7 +157,8 @@ export class AgendaPage {
     const { data, role } = await m.onWillDismiss<Evento>();
     if (role === 'guardado' && data) {
       this.reemplazar(data);
-      this.aviso.exito(evento ? 'Pendiente actualizado.' : 'Pendiente agregado a tu agenda.');
+      if (data.pendiente) void this.aviso.sinConexion('Sin conexión: se guardó en tu teléfono y se enviará al volver el internet.');
+      else this.aviso.exito(evento ? 'Pendiente actualizado.' : 'Pendiente agregado a tu agenda.');
     } else if (role === 'eliminar' && data) {
       this.confirmarEliminar(data);
     }
@@ -157,11 +169,12 @@ export class AgendaPage {
     const completado = !evento.completado;
     // Actualización optimista: se refleja de inmediato y se revierte si falla
     this.reemplazar({ ...evento, completado });
-    this.servicio.marcarCompletado(evento.id, completado).subscribe({
+    this.servicio.marcarCompletado(evento, completado).subscribe({
       next: (e) => {
         this.reemplazar(e);
+        if (e.pendiente) void this.aviso.sinConexion('Sin conexión: se guardó en tu teléfono y se enviará al volver el internet.');
         if (completado) {
-          this.aviso.exito('¡Bien hecho! Un pendiente menos.');
+          if (!e.pendiente) this.aviso.exito('¡Bien hecho! Un pendiente menos.');
           this.celebracion.celebrar('pequena');
         }
       },

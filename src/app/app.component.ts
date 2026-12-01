@@ -6,6 +6,8 @@ import { filter, map } from 'rxjs';
 
 import { ActualizacionService } from './core/services/actualizacion.service';
 import { AuthService } from './core/services/auth.service';
+import { ColaService } from './core/services/cola.service';
+import { ConexionService } from './core/services/conexion.service';
 import { NotificacionService } from './core/services/notificacion.service';
 import { TemaService } from './core/services/tema.service';
 import { MenuLateralComponent } from './shared/components/menu-lateral.component';
@@ -21,7 +23,7 @@ const SIN_MENU = ['/login', '/registro', '/bienvenida'];
 export class AppComponent {
   // Aplica el tema guardado (claro por defecto) desde el arranque
   private readonly tema = inject(TemaService);
-  private readonly auth = inject(AuthService);
+  readonly auth = inject(AuthService);
   private readonly router = inject(Router);
 
   private readonly url = toSignal(
@@ -33,6 +35,8 @@ export class AppComponent {
   );
 
   private readonly avisos = inject(NotificacionService);
+  readonly conexion = inject(ConexionService);
+  readonly cola = inject(ColaService);
 
   constructor() {
     inject(ActualizacionService).iniciar();

@@ -174,11 +174,17 @@ export class CheckinPage {
         this.checkinHoy.set(checkin);
         this.editando.set(false);
         this.form.reset({ animo: null, factores: [], horas_sueno: 7, nota: '', cosa1: '', cosa2: '', cosa3: '' });
-        this.aviso.exito(existente ? 'Check-in actualizado.' : '¡Listo! Tu check-in de hoy quedó registrado.');
+        if (checkin.pendiente) {
+          void this.aviso.sinConexion('Sin conexión: tu check-in se guardó en tu teléfono y se enviará solo.');
+        } else {
+          this.aviso.exito(existente ? 'Check-in actualizado.' : '¡Listo! Tu check-in de hoy quedó registrado.');
+        }
         if (!existente) {
           this.celebracion.celebrar('pequena');
           // ¿Pupi creció o se desbloqueó un accesorio?
-          this.servicio.resumenInicio().subscribe({ next: (r) => void this.logros.verificar(r), error: () => undefined });
+          if (!checkin.pendiente) {
+            this.servicio.resumenInicio().subscribe({ next: (r) => void this.logros.verificar(r), error: () => undefined });
+          }
         }
       },
       error: (err: HttpErrorResponse) => {

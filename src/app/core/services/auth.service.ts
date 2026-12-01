@@ -5,6 +5,7 @@ import { Observable, map, tap } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
 import { DatosLogin, DatosRegistro, RespuestaApi, Sesion, Usuario } from '../models/api.models';
+import { PREFIJO_COPIA } from './conexion.service';
 
 const CLAVE_TOKEN = 'estudiarte.token';
 const CLAVE_USUARIO = 'estudiarte.usuario';
@@ -53,6 +54,10 @@ export class AuthService {
   cerrarSesionLocal(): void {
     localStorage.removeItem(CLAVE_TOKEN);
     localStorage.removeItem(CLAVE_USUARIO);
+    // Las copias para el modo sin conexión no deben quedar para la siguiente persona
+    Object.keys(localStorage)
+      .filter((k) => k.startsWith(PREFIJO_COPIA))
+      .forEach((k) => localStorage.removeItem(k));
     this._usuario.set(null);
     this.router.navigateByUrl('/login', { replaceUrl: true });
   }

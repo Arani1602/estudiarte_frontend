@@ -2,5 +2,15 @@
   @if (conMenu()) {
     <app-menu-lateral />
   }
+  @if (!conexion.enLinea() && auth.usuario()) {
+    <div class="sin-conexion" role="status">
+      Sin conexión
+      @if (cola.pendientes()) {
+        · {{ cola.pendientes() }} {{ cola.pendientes() === 1 ? 'cambio' : 'cambios' }} por enviar
+      } @else {
+        · mostrando tus últimos datos
+      }
+    </div>
+  }
   <ion-router-outlet></ion-router-outlet>
 </ion-app>

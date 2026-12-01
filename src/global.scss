@@ -292,3 +292,29 @@ ion-button:active,
     display: none !important;
   }
 }
+
+// Aviso de "Sin conexión" (modo sin internet)
+.sin-conexion {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  bottom: calc(96px + var(--ion-safe-area-bottom, 0px)); // arriba de la barra inferior
+  transform: translateX(-50%);
+  max-width: calc(100vw - 32px);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #2e3b33;
+  color: #ddebd3;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: var(--ea-sombra);
+  pointer-events: none;
+}
+
+@media (min-width: 992px) {
+  .sin-conexion {
+    left: calc(50% + 124px); // centrado sobre el contenido, no sobre el menú
+    bottom: 24px;
+  }
+}

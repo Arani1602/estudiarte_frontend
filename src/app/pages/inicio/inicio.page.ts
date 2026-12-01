@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { ModalController } from '@ionic/angular';
 import { RouterLink } from '@angular/router';
 import { IonButton, IonContent, IonIcon, IonRefresher, IonRefresherContent } from '@ionic/angular';
@@ -20,6 +20,7 @@ import {
 import { ANIMOS, ResumenInicio } from '../../core/models/api.models';
 import { AuthService } from '../../core/services/auth.service';
 import { CheckinService, fechaLocal } from '../../core/services/checkin.service';
+import { ColaService } from '../../core/services/cola.service';
 import { LogrosService } from '../../core/services/logros.service';
 import { ProgresoService } from '../../core/services/progreso.service';
 import { aFecha, etiquetaDia } from '../../core/utils/fechas';
@@ -129,6 +130,16 @@ export class InicioPage {
       playCircle,
       alertCircleOutline,
       cloudOfflineOutline,
+    });
+
+    // Al terminar de enviar lo guardado sin conexión, se recarga con los datos reales
+    const cola = inject(ColaService);
+    let vistas = cola.sincronizaciones();
+    effect(() => {
+      if (cola.sincronizaciones() !== vistas) {
+        vistas = cola.sincronizaciones();
+        this.cargar();
+      }
     });
   }
 
