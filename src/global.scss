@@ -172,6 +172,13 @@ ion-popover {
   --background: var(--ea-superficie-2);
 }
 
+// Panel de la campanita
+ion-popover.popover-avisos {
+  --width: min(360px, calc(100vw - 24px));
+  --border-radius: 20px;
+  --box-shadow: var(--ea-sombra);
+}
+
 /* Utilidad: oculto visualmente pero disponible para lectores de pantalla */
 .solo-lectores {
   position: absolute !important;

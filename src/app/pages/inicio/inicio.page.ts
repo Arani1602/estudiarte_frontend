@@ -23,6 +23,7 @@ import { CheckinService, fechaLocal } from '../../core/services/checkin.service'
 import { LogrosService } from '../../core/services/logros.service';
 import { ProgresoService } from '../../core/services/progreso.service';
 import { aFecha, etiquetaDia } from '../../core/utils/fechas';
+import { CampanaComponent } from '../../shared/components/campana.component';
 import { HistoriasComponent } from '../../shared/components/historias.component';
 import { OlaComponent } from '../../shared/components/ola.component';
 import { PupiComponent, estadoPorAnimo, etapaPorRacha } from '../../shared/components/pupi.component';
@@ -38,7 +39,7 @@ const ETAPAS = [
   selector: 'app-inicio',
   templateUrl: './inicio.page.html',
   styleUrls: ['./inicio.page.scss'],
-  imports: [RouterLink, IonContent, IonButton, IonIcon, IonRefresher, IonRefresherContent, OlaComponent, PupiComponent],
+  imports: [RouterLink, IonContent, IonButton, IonIcon, IonRefresher, IonRefresherContent, OlaComponent, PupiComponent, CampanaComponent],
 })
 export class InicioPage {
   private readonly auth = inject(AuthService);

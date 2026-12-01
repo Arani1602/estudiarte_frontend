@@ -1,10 +1,11 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { IonApp, IonRouterOutlet } from '@ionic/angular';
 import { filter, map } from 'rxjs';
 
 import { AuthService } from './core/services/auth.service';
+import { NotificacionService } from './core/services/notificacion.service';
 import { TemaService } from './core/services/tema.service';
 import { MenuLateralComponent } from './shared/components/menu-lateral.component';
 
@@ -29,6 +30,16 @@ export class AppComponent {
     ),
     { initialValue: this.router.url },
   );
+
+  private readonly avisos = inject(NotificacionService);
+
+  constructor() {
+    // Cada cambio de pantalla revisa si hay avisos nuevos (el servicio limita a una vez por minuto)
+    effect(() => {
+      this.url();
+      this.avisos.cargar();
+    });
+  }
 
   /** En computadora, el menú lateral acompaña a todas las pantallas de la app. */
   readonly conMenu = computed(

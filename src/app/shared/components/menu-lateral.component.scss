@@ -28,11 +28,19 @@
     }
   }
 
+  .lateral__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-bottom: 14px;
+  }
+
   .lateral__marca {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 0 6px 14px;
+    padding: 0 6px;
     font-size: 1.3rem;
     font-weight: 900;
     color: #fbf7ee !important; // el menú siempre es oscuro (claro y nocturno)

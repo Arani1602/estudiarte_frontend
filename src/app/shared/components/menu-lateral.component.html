@@ -1,8 +1,11 @@
 <nav class="lateral" aria-label="Navegación principal">
-  <a class="lateral__marca" routerLink="/tabs/inicio">
-    <app-pupi estado="feliz" [tamano]="46" [animado]="false" />
-    <span>EstudiArte</span>
-  </a>
+  <div class="lateral__cabecera">
+    <a class="lateral__marca" routerLink="/tabs/inicio">
+      <app-pupi estado="feliz" [tamano]="46" [animado]="false" />
+      <span>EstudiArte</span>
+    </a>
+    <app-campana tono="oscuro" />
+  </div>
 
   <a class="lateral__checkin" routerLink="/tabs/checkin" routerLinkActive="activo">
     <ion-icon name="add" aria-hidden="true"></ion-icon>

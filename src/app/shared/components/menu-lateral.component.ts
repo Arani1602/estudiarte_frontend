@@ -18,6 +18,7 @@ import {
   statsChartOutline,
 } from 'ionicons/icons';
 
+import { CampanaComponent } from './campana.component';
 import { PupiComponent } from './pupi.component';
 
 /**
@@ -28,7 +29,7 @@ import { PupiComponent } from './pupi.component';
   selector: 'app-menu-lateral',
   templateUrl: './menu-lateral.component.html',
   styleUrls: ['./menu-lateral.component.scss'],
-  imports: [RouterLink, RouterLinkActive, IonIcon, PupiComponent],
+  imports: [RouterLink, RouterLinkActive, IonIcon, PupiComponent, CampanaComponent],
 })
 export class MenuLateralComponent {
   /** El check-in va aparte, como botón destacado. */

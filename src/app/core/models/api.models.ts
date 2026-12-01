@@ -213,3 +213,23 @@ export interface PlanEstudio {
   hoy_hechas: number;
   dias_restantes: number;
 }
+
+// ---------------------------------------------------------------------
+//  Campanita de avisos
+// ---------------------------------------------------------------------
+export type TipoAviso = 'checkin' | 'evento' | 'carga' | 'dormir' | 'logro' | 'estudio';
+
+export interface Aviso {
+  id: number;
+  tipo: TipoAviso;
+  titulo: string;
+  texto: string;
+  ruta: string | null; // pantalla que se abre al tocarlo
+  leida: boolean;
+  creado_en: string; // AAAA-MM-DD HH:MM:SS
+}
+
+export interface Avisos {
+  no_leidas: number;
+  avisos: Aviso[];
+}

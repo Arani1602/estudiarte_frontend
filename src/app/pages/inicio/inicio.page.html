@@ -7,7 +7,10 @@
     <div class="encabezado">
       <div class="encabezado__fila">
         <span class="marca">EstudiArte</span>
-        <a class="avatar" routerLink="/perfil" aria-label="Mi perfil">{{ inicial() }}</a>
+        <div class="encabezado__acciones">
+          <app-campana class="solo-movil" />
+          <a class="avatar" routerLink="/perfil" aria-label="Mi perfil">{{ inicial() }}</a>
+        </div>
       </div>
       <p class="saludo">{{ saludo() }},</p>
       <h1>{{ primerNombre() }}</h1>
