@@ -65,6 +65,34 @@
         </div>
       </section>
 
+      <!-- Recordatorios del teléfono (solo en la app de Android) -->
+      @if (recordatorios.disponible) {
+        <section class="tarjeta orden-3">
+          <h2>Recordatorios del teléfono</h2>
+          <p class="nota">
+            Pupi te avisa aunque la app esté cerrada: tu check-in del día, los exámenes del día siguiente y tu hora de
+            dormir.
+          </p>
+          <ion-toggle
+            [checked]="recordatorios.preferencias().activos"
+            (ionChange)="alternarRecordatorios($event.detail.checked)"
+            justify="space-between"
+          >
+            Activar recordatorios
+          </ion-toggle>
+          @if (recordatorios.preferencias().activos) {
+            <ion-input
+              type="time"
+              label="Hora del recordatorio de check-in"
+              labelPlacement="stacked"
+              fill="outline"
+              [value]="recordatorios.preferencias().horaCheckin"
+              (ionChange)="cambiarHoraRecordatorio($event.detail.value)"
+            ></ion-input>
+          }
+        </section>
+      }
+
       <!-- Apariencia -->
       <section class="tarjeta orden-5">
         <h2>Apariencia</h2>

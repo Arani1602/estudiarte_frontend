@@ -9,6 +9,7 @@ import { AuthService } from './core/services/auth.service';
 import { ColaService } from './core/services/cola.service';
 import { ConexionService } from './core/services/conexion.service';
 import { NotificacionService } from './core/services/notificacion.service';
+import { RecordatoriosService } from './core/services/recordatorios.service';
 import { TemaService } from './core/services/tema.service';
 import { MenuLateralComponent } from './shared/components/menu-lateral.component';
 
@@ -36,6 +37,7 @@ export class AppComponent {
 
   private readonly avisos = inject(NotificacionService);
   readonly conexion = inject(ConexionService);
+  private readonly recordatorios = inject(RecordatoriosService);
   readonly cola = inject(ColaService);
 
   constructor() {
@@ -45,6 +47,7 @@ export class AppComponent {
     effect(() => {
       this.url();
       this.avisos.cargar();
+      void this.recordatorios.programar();
     });
   }
 

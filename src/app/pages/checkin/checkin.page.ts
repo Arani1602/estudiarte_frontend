@@ -20,6 +20,7 @@ import { AvisoService } from '../../core/services/aviso.service';
 import { CelebracionService } from '../../core/services/celebracion.service';
 import { CheckinService } from '../../core/services/checkin.service';
 import { LogrosService } from '../../core/services/logros.service';
+import { RecordatoriosService } from '../../core/services/recordatorios.service';
 import { aplicarErroresApi, mensajeError } from '../../core/utils/formularios';
 import { registrarIconosFactores } from '../../core/utils/iconos';
 import { cantidad, longitud, mediaHora, rango, requerido } from '../../core/validators/validadores';
@@ -51,6 +52,7 @@ export class CheckinPage {
   private readonly aviso = inject(AvisoService);
   private readonly celebracion = inject(CelebracionService);
   private readonly logros = inject(LogrosService);
+  private readonly recordatorios = inject(RecordatoriosService);
 
   readonly animos = ANIMOS;
   readonly ejemplosCosas = ['Ej. Entendí un tema difícil', 'Ej. Comí con mis amigos', 'Ej. Dormí bien'];
@@ -173,6 +175,7 @@ export class CheckinPage {
         this.guardando.set(false);
         this.checkinHoy.set(checkin);
         this.editando.set(false);
+        void this.recordatorios.programar(true);
         this.form.reset({ animo: null, factores: [], horas_sueno: 7, nota: '', cosa1: '', cosa2: '', cosa3: '' });
         if (checkin.pendiente) {
           void this.aviso.sinConexion('Sin conexión: tu check-in se guardó en tu teléfono y se enviará solo.');

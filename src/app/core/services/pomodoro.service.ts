@@ -1,6 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 
 import { EstudioService } from './estudio.service';
+import { RecordatoriosService } from './recordatorios.service';
 
 export type FasePomodoro = 'enfoque' | 'descanso' | 'descanso_largo';
 export type EstadoPomodoro = 'detenido' | 'corriendo' | 'pausado';
@@ -58,6 +59,7 @@ export class PomodoroService {
   readonly eventoId = signal<number | null>(null);
 
   private readonly estudio = inject(EstudioService);
+  private readonly recordatorios = inject(RecordatoriosService);
 
   private finEn: number | null = null;
   /** Tiempo restante cuando el reloj no corre (señal: la pantalla se actualiza al cambiarla). */
@@ -97,6 +99,7 @@ export class PomodoroService {
     this.estado.set('corriendo');
     this.arrancarReloj();
     this.guardar();
+    void this.recordatorios.programarPomodoro(this.finEn, this.fase());
   }
 
   pausar(): void {
@@ -106,6 +109,7 @@ export class PomodoroService {
     this.estado.set('pausado');
     this.detenerReloj();
     this.guardar();
+    void this.recordatorios.cancelarPomodoro();
   }
 
   /** Vuelve al inicio de una sesión de enfoque. */
@@ -116,6 +120,7 @@ export class PomodoroService {
     this.finEn = null;
     this.iniciarFase('enfoque');
     this.guardar();
+    void this.recordatorios.cancelarPomodoro();
   }
 
   /** Salta a la siguiente fase sin esperar. */
@@ -157,6 +162,9 @@ export class PomodoroService {
     // Continúa automáticamente con la siguiente fase si estaba corriendo
     if (this.estado() === 'corriendo') {
       this.finEn = Date.now() + this.restanteMs();
+      void this.recordatorios.programarPomodoro(this.finEn, this.fase());
+    } else {
+      void this.recordatorios.cancelarPomodoro();
     }
     this.guardar();
   }

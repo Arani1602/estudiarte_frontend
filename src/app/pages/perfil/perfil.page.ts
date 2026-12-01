@@ -18,6 +18,7 @@ import {
   IonSelectOption,
   IonSpinner,
   IonTitle,
+  IonToggle,
   IonToolbar,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
@@ -27,6 +28,7 @@ import { DatosCambioPassword, DatosPerfil, Usuario } from '../../core/models/api
 import { AuthService } from '../../core/services/auth.service';
 import { AvisoService } from '../../core/services/aviso.service';
 import { PerfilService } from '../../core/services/perfil.service';
+import { RecordatoriosService } from '../../core/services/recordatorios.service';
 import { PreferenciaTema, TamanoLetra, TemaService } from '../../core/services/tema.service';
 import { aplicarErroresApi, mensajeError, valoresLimpios } from '../../core/utils/formularios';
 import { ArmarioComponent } from '../../shared/components/armario.component';
@@ -54,6 +56,7 @@ import {
     IonHeader,
     IonToolbar,
     IonTitle,
+    IonToggle,
     IonButtons,
     IonBackButton,
     IonContent,
@@ -81,6 +84,7 @@ export class PerfilPage {
 
   readonly usuario = this.auth.usuario;
   readonly tema = inject(TemaService);
+  readonly recordatorios = inject(RecordatoriosService);
 
   readonly mensajeError = mensajeError;
   readonly semestres = Array.from({ length: 12 }, (_, i) => i + 1);
@@ -178,6 +182,7 @@ export class PerfilPage {
       next: (u) => {
         this.guardandoSueno.set(false);
         this.horaDormir.reset(u.hora_dormir ?? '');
+        void this.recordatorios.programar(true); // la hora de dormir cambió
         this.aviso.exito(
           u.hora_dormir
             ? `Listo: Pupi te recordará descansar antes de las ${u.hora_dormir}.`
@@ -191,6 +196,24 @@ export class PerfilPage {
         this.aviso.error(mensaje ?? 'No pudimos guardar tu meta de sueño.');
       },
     });
+  }
+
+  async alternarRecordatorios(activar: boolean): Promise<void> {
+    if (!activar) {
+      await this.recordatorios.desactivar();
+      return;
+    }
+    if (!(await this.recordatorios.activar())) {
+      this.aviso.error('Para recibir recordatorios, permite las notificaciones de EstudiArte en los ajustes del teléfono.');
+    } else {
+      this.aviso.exito('¡Listo! Pupi te avisará aunque la app esté cerrada.');
+    }
+  }
+
+  cambiarHoraRecordatorio(valor: unknown): void {
+    if (typeof valor === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(valor)) {
+      void this.recordatorios.cambiarHora(valor);
+    }
   }
 
   cambiarLetra(valor: unknown): void {
