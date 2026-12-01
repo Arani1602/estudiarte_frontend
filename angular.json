@@ -31,7 +31,8 @@
                 "glob": "**/*",
                 "input": "src/assets",
                 "output": "assets"
-              }
+              },
+              "src/_redirects"
             ],
             "styles": ["node_modules/@fontsource-variable/nunito/index.css", "src/global.scss", "src/theme/variables.scss"],
             "scripts": [],
