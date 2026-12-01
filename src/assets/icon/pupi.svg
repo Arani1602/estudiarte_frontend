@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 130">
+  <!-- Pupi (brote, feliz): base de los íconos de la app -->
+  <path d="M60 50 L60 34" fill="none" stroke="#5a8a62" stroke-width="3" stroke-linecap="round" />
+  <path d="M60 34 C48 16 26 16 18 30 C30 40 48 42 60 34 Z" fill="#6e9b74" stroke="#3f6650" stroke-width="2" stroke-linejoin="round" />
+  <path d="M58 33 C46 26 34 26 25 30" fill="none" stroke="#fbf7ee" stroke-width="1.4" stroke-linecap="round" opacity="0.75" />
+  <path d="M56 36 C46 32 36 32 28 34" fill="none" stroke="#fbf7ee" stroke-width="1.4" stroke-linecap="round" opacity="0.75" />
+  <path d="M60 34 C72 16 94 16 102 30 C90 40 72 42 60 34 Z" fill="#a9c99d" stroke="#3f6650" stroke-width="2" stroke-linejoin="round" />
+  <path d="M62 33 C74 26 86 26 95 30" fill="none" stroke="#fbf7ee" stroke-width="1.4" stroke-linecap="round" opacity="0.75" />
+  <path d="M64 36 C74 32 84 32 92 34" fill="none" stroke="#fbf7ee" stroke-width="1.4" stroke-linecap="round" opacity="0.75" />
+  <ellipse cx="60" cy="86" rx="38" ry="36" fill="#fff6e4" stroke="#3f6650" stroke-width="3" />
+  <ellipse cx="36" cy="96" rx="6" ry="4" fill="#f4c9a8" />
+  <ellipse cx="84" cy="96" rx="6" ry="4" fill="#f4c9a8" />
+  <circle cx="46" cy="84" r="5" fill="#2e3b33" />
+  <circle cx="74" cy="84" r="5" fill="#2e3b33" />
+  <circle cx="47.8" cy="82.2" r="1.6" fill="#ffffff" />
+  <circle cx="75.8" cy="82.2" r="1.6" fill="#ffffff" />
+  <path d="M50 95 Q60 108 70 95 Z" fill="#2e3b33" />
+</svg>

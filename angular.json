@@ -32,7 +32,8 @@
                 "input": "src/assets",
                 "output": "assets"
               },
-              "src/_redirects"
+              "src/_redirects",
+              "src/manifest.webmanifest"
             ],
             "styles": ["node_modules/@fontsource-variable/nunito/index.css", "src/global.scss", "src/theme/variables.scss"],
             "scripts": [],
@@ -58,7 +59,8 @@
                   "with": "src/environments/environment.prod.ts"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "serviceWorker": "ngsw-config.json"
             },
             "development": {
               "optimization": false,

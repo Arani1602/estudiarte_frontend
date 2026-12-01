@@ -4,6 +4,7 @@ import { NavigationEnd, Router } from '@angular/router';
 import { IonApp, IonRouterOutlet } from '@ionic/angular';
 import { filter, map } from 'rxjs';
 
+import { ActualizacionService } from './core/services/actualizacion.service';
 import { AuthService } from './core/services/auth.service';
 import { NotificacionService } from './core/services/notificacion.service';
 import { TemaService } from './core/services/tema.service';
@@ -34,6 +35,8 @@ export class AppComponent {
   private readonly avisos = inject(NotificacionService);
 
   constructor() {
+    inject(ActualizacionService).iniciar();
+
     // Cada cambio de pantalla revisa si hay avisos nuevos (el servicio limita a una vez por minuto)
     effect(() => {
       this.url();
