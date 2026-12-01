@@ -1,0 +1,37 @@
+import { Component, computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router } from '@angular/router';
+import { IonApp, IonRouterOutlet } from '@ionic/angular';
+import { filter, map } from 'rxjs';
+
+import { AuthService } from './core/services/auth.service';
+import { TemaService } from './core/services/tema.service';
+import { MenuLateralComponent } from './shared/components/menu-lateral.component';
+
+/** Pantallas que se ven sin menú lateral (pantalla completa). */
+const SIN_MENU = ['/login', '/registro', '/bienvenida'];
+
+@Component({
+  selector: 'app-root',
+  templateUrl: 'app.component.html',
+  imports: [IonApp, IonRouterOutlet, MenuLateralComponent],
+})
+export class AppComponent {
+  // Aplica el tema guardado (claro por defecto) desde el arranque
+  private readonly tema = inject(TemaService);
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+
+  private readonly url = toSignal(
+    this.router.events.pipe(
+      filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+      map((e) => e.urlAfterRedirects),
+    ),
+    { initialValue: this.router.url },
+  );
+
+  /** En computadora, el menú lateral acompaña a todas las pantallas de la app. */
+  readonly conMenu = computed(
+    () => this.auth.usuario() !== null && !SIN_MENU.some((ruta) => this.url().startsWith(ruta)),
+  );
+}

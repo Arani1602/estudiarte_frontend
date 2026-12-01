@@ -1,0 +1,231 @@
+ion-header ion-toolbar {
+  --background: var(--ea-menta);
+  padding-top: var(--ion-safe-area-top, 0px);
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+
+  h1 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 900;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ea-texto-suave);
+  }
+}
+
+.chat {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.aviso-uso {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1.5px dashed var(--ea-salvia);
+  border-radius: var(--ea-radio-sm);
+  background: var(--ea-superficie-2);
+  color: var(--ea-texto-suave);
+
+  ion-icon {
+    flex-shrink: 0;
+    font-size: 22px;
+    color: var(--ea-verde);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  strong {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.85rem;
+    color: var(--ea-texto);
+  }
+}
+
+.estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 32px 0;
+  text-align: center;
+  color: var(--ea-texto-suave);
+}
+
+.mensajes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mensaje {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  &__avatar {
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  &__cuerpo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    max-width: calc(100% - 40px);
+  }
+
+  &--usuario {
+    justify-content: flex-end;
+
+    .mensaje__cuerpo {
+      align-items: flex-end;
+    }
+
+    .burbuja {
+      background: var(--ea-bosque);
+      color: var(--ea-fondo);
+      border-radius: 20px 20px 6px 20px;
+    }
+  }
+}
+
+.burbuja {
+  margin: 0;
+  padding: 11px 15px;
+  border-radius: 20px 20px 20px 6px;
+  background: var(--ea-superficie);
+  white-space: pre-line; // respeta los saltos de línea de las respuestas
+  overflow-wrap: anywhere;
+  font-size: 0.95rem;
+  line-height: 1.45;
+
+  &--escribiendo {
+    padding: 4px 16px;
+  }
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.accion {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--ea-salvia);
+  border-radius: 999px;
+  background: var(--ea-superficie-2);
+  color: var(--ea-texto);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  &--enlace {
+    border-color: transparent;
+    background: var(--ea-menta);
+    color: var(--ea-bosque);
+  }
+
+  ion-icon {
+    font-size: 14px;
+  }
+}
+
+ion-footer ion-toolbar {
+  --background: var(--ea-fondo);
+  padding-bottom: 4px;
+}
+
+.entrada {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 6px 10px;
+
+  ion-textarea {
+    flex: 1;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    max-height: 120px;
+    border-radius: 22px;
+    background: var(--ea-superficie);
+  }
+
+  ion-button {
+    --padding-start: 12px;
+    --padding-end: 12px;
+    width: 46px;
+    height: 46px;
+    margin: 0;
+  }
+}
+
+.contador {
+  margin: 0 18px 4px;
+  font-size: 0.75rem;
+  text-align: right;
+  color: var(--ea-texto-suave);
+}
+
+
+// Computadora: encabezado con ola (como Rincón de calma)
+.encabezado {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px 20px 0;
+  text-align: center;
+
+  &__fila {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  ion-button {
+    margin-top: 4px;
+    --color: var(--ea-texto-suave);
+  }
+}
+
+.etiqueta {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ea-verde);
+}

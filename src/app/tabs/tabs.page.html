@@ -1,0 +1,17 @@
+<ion-tabs>
+  <ion-tab-bar slot="bottom">
+    @for (p of pestanas; track p.ruta) {
+      <ion-tab-button [tab]="p.ruta" [href]="'/tabs/' + p.ruta" [class.central]="p.central">
+        @if (p.central) {
+          <span class="central__circulo" aria-hidden="true">
+            <ion-icon name="add"></ion-icon>
+          </span>
+        } @else {
+          <ion-icon aria-hidden="true" [name]="p.icono + '-outline'" class="icono-inactivo"></ion-icon>
+          <ion-icon aria-hidden="true" [name]="p.icono" class="icono-activo"></ion-icon>
+        }
+        <ion-label>{{ p.etiqueta }}</ion-label>
+      </ion-tab-button>
+    }
+  </ion-tab-bar>
+</ion-tabs>

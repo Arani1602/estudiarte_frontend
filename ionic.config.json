@@ -1,0 +1,7 @@
+{
+  "name": "estudiarte_frontend",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

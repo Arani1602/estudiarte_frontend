@@ -1,0 +1,204 @@
+ion-header ion-toolbar {
+  --background: var(--ea-menta);
+  padding-top: var(--ion-safe-area-top, 0px);
+}
+
+.perfil {
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 24px;
+}
+
+.identidad {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--ea-radio);
+  background: var(--ea-menta);
+
+  &__avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--ea-bosque);
+    color: var(--ea-fondo);
+    font-size: 1.3rem;
+    font-weight: 900;
+  }
+
+  &__texto {
+    flex: 1;
+    min-width: 0;
+
+    h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--ea-texto-suave);
+    }
+  }
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 16px;
+  border-radius: var(--ea-radio);
+  background: var(--ea-superficie);
+
+  h2 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  h3 {
+    margin: 4px 0 0;
+    font-size: 0.95rem;
+  }
+
+  ion-button {
+    height: 48px;
+  }
+
+  &__titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .nota {
+      margin: 2px 0 0;
+    }
+  }
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  ion-button:first-child {
+    flex: 1;
+  }
+}
+
+// Vista previa del tamaño de letra (tamaño fijo para que se note la diferencia)
+.letra-1 {
+  font-size: 14px;
+}
+
+.letra-2 {
+  font-size: 17px;
+}
+
+.letra-3 {
+  font-size: 20px;
+}
+
+.acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nota {
+  margin: -4px 0 0;
+  font-size: 0.8rem;
+  color: var(--ea-texto-suave);
+}
+
+ion-segment {
+  --background: var(--ea-superficie-2);
+}
+
+ion-segment-button {
+  --indicator-color: var(--ea-menta);
+  min-height: 56px;
+
+  ion-icon {
+    font-size: 18px;
+    margin-bottom: 2px;
+  }
+}
+
+// Los grupos de tarjetas no generan caja; las tarjetas siguen este orden
+.perfil__columna {
+  display: contents;
+}
+
+.orden-1 {
+  order: 1;
+}
+.orden-2 {
+  order: 2;
+}
+.orden-3 {
+  order: 3;
+}
+.orden-4 {
+  order: 4;
+}
+.orden-5 {
+  order: 5;
+}
+
+.acciones {
+  order: 6;
+}
+
+// Computadora: encabezado con ola y una sola columna centrada (como Rincón de calma)
+.encabezado {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(16px + var(--ion-safe-area-top, 0px)) 20px 4px;
+  text-align: center;
+
+  app-pupi {
+    display: block;
+    margin: 6px auto 0;
+  }
+
+  h1 {
+    margin: 4px 0 2px;
+    font-size: 1.5rem;
+  }
+
+  p {
+    margin: 0 0 8px;
+    color: var(--ea-texto-suave);
+  }
+}
+
+.etiqueta {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ea-verde);
+}
+
+@media (min-width: 992px) {
+  ion-content {
+    --padding-top: 0;
+    --padding-start: 0;
+    --padding-end: 0;
+  }
+
+  .perfil {
+    padding: 36px 16px 40px;
+  }
+}

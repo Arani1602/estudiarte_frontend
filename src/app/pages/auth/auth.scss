@@ -1,0 +1,162 @@
+.auth__marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: calc(28px + var(--ion-safe-area-top, 0px)) 20px 4px;
+
+  h1 {
+    margin: 6px 0 2px;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--ea-bosque);
+  }
+
+  p {
+    margin: 0;
+    font-weight: 600;
+    color: var(--ea-texto-suave);
+  }
+
+  &--compacta {
+    padding-top: calc(16px + var(--ion-safe-area-top, 0px));
+
+    h1 {
+      font-size: 1.6rem;
+    }
+  }
+}
+
+.auth__contenedor {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 52px 20px 32px;
+}
+
+.auth__tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 20px;
+  border-radius: var(--ea-radio);
+  background: var(--ea-superficie);
+
+  h2 {
+    margin: 0;
+    font-size: 1.35rem;
+  }
+
+  ion-button {
+    margin-top: 4px;
+    height: 50px;
+  }
+}
+
+.auth__subtitulo {
+  margin: -8px 0 4px;
+  color: var(--ea-texto-suave);
+  font-weight: 600;
+}
+
+.auth__fila {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.auth__carrera {
+  flex: 1;
+}
+
+.auth__semestre {
+  width: 120px;
+}
+
+.auth__aviso {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: var(--ea-radio-sm);
+  background: var(--ea-superficie-2);
+  font-size: 0.9rem;
+
+  ion-checkbox {
+    --checkbox-background-checked: var(--ea-bosque);
+    --border-color-checked: var(--ea-bosque);
+    --border-radius: 6px;
+  }
+
+  ion-checkbox::part(label) {
+    white-space: normal;
+  }
+
+  ion-note {
+    font-size: 0.8rem;
+    padding-left: 4px;
+  }
+}
+
+.auth__cambio {
+  text-align: center;
+  margin-top: 20px;
+  font-weight: 600;
+  color: var(--ea-texto-suave);
+
+  a {
+    font-weight: 800;
+    color: var(--ea-bosque);
+    text-decoration: none;
+  }
+}
+
+// Pantallas angostas: Carrera y Semestre uno debajo del otro
+@media (max-width: 360px) {
+  .auth__fila {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .auth__semestre {
+    width: 100%;
+  }
+
+  .auth__contenedor {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .auth__tarjeta {
+    padding: 20px 14px;
+  }
+}
+
+// Pantallas grandes: panel de marca a la izquierda y formulario a la derecha
+@media (min-width: 992px) {
+  .auth__marco {
+    display: grid;
+    grid-template-columns: minmax(360px, 1fr) minmax(440px, 1fr);
+    min-height: 100%;
+  }
+
+  .auth__marca {
+    padding: 40px;
+
+    h1 {
+      font-size: 3rem;
+    }
+
+    p {
+      font-size: 1.15rem;
+    }
+  }
+
+  .auth__contenedor {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    max-width: 480px;
+    padding: 40px 32px;
+  }
+}

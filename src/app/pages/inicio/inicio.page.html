@@ -1,0 +1,206 @@
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="cargar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <app-ola>
+    <div class="encabezado">
+      <div class="encabezado__fila">
+        <span class="marca">EstudiArte</span>
+        <a class="avatar" routerLink="/perfil" aria-label="Mi perfil">{{ inicial() }}</a>
+      </div>
+      <p class="saludo">{{ saludo() }},</p>
+      <h1>{{ primerNombre() }}</h1>
+
+      @if (semana().length) {
+        <ol class="semana" aria-label="Tus check-ins de la última semana">
+          @for (d of semana(); track d.fecha) {
+            <li
+              class="dia"
+              [class.dia--hecho]="d.hecho"
+              [class.dia--hoy]="d.hoy"
+              [attr.aria-label]="d.dia + ' ' + d.numero + (d.hecho ? ': check-in hecho' : ': sin check-in')"
+            >
+              <span>{{ d.dia }}</span>
+              <strong>{{ d.numero }}</strong>
+            </li>
+          }
+        </ol>
+      }
+    </div>
+  </app-ola>
+
+  <div class="contenido">
+    @if (sinConexion()) {
+      <p class="aviso-conexion">
+        <ion-icon name="cloud-offline-outline" aria-hidden="true"></ion-icon>
+        Sin conexión: algunos datos podrían no estar actualizados.
+      </p>
+    }
+
+    <div class="columnas">
+      <!-- Grupo de estudio -->
+      <div class="columna">
+        @if (resumen(); as r) {
+          <!-- Plan de estudio de hoy -->
+          @if (planHoy().length) {
+            <section class="plan aparecer" style="--retraso: 4">
+              <div class="plan__titulo">
+                <h3>Tu plan de estudio de hoy</h3>
+                <a routerLink="/tabs/calma">Estudiar</a>
+              </div>
+              <ul>
+                @for (p of planHoy(); track p.evento.id) {
+                  <li>
+                    <div class="plan__evento">
+                      <strong>{{ p.evento.titulo }}</strong>
+                      <span>{{ p.evento.materia }} · {{ cuando(p.evento.fecha) }}</span>
+                    </div>
+                    <div
+                      class="plan__sesiones"
+                      [attr.aria-label]="p.hoy_hechas + ' de ' + p.hoy_objetivo + ' sesiones hoy'"
+                    >
+                      @for (s of rango(p.hoy_objetivo); track s) {
+                        <span class="sesion" [class.sesion--hecha]="s < p.hoy_hechas"></span>
+                      }
+                    </div>
+                  </li>
+                }
+              </ul>
+              <p class="plan__nota">
+                Cada círculo es una sesión de enfoque. En Calma → Enfocarme elige para qué estudias.
+              </p>
+            </section>
+          }
+
+          <div class="bloque-pendientes">
+            <div class="seccion">
+              <h3>Próximos pendientes</h3>
+              <a routerLink="/agenda">Ver agenda</a>
+            </div>
+
+            @if (r.semana_cargada) {
+              <p class="semana-cargada">
+                <ion-icon name="alert-circle-outline" aria-hidden="true"></ion-icon>
+                Semana cargada: {{ r.pendientes_semana }} pendientes en 7 días. Organiza tu tiempo y no olvides tus
+                pausas.
+              </p>
+            }
+            @if (r.proximos_eventos.length) {
+              <ul class="pendientes">
+                @for (e of r.proximos_eventos; track e.id) {
+                  <li>
+                    <a routerLink="/agenda">
+                      <span class="pendientes__fecha">{{ cuando(e.fecha) }}</span>
+                      <strong>{{ e.titulo }}</strong>
+                      <span class="pendientes__detalle"
+                        >{{ e.materia }}
+                        @if (e.hora) {
+                          · {{ e.hora }}
+                        }
+                      </span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p class="vacio">Sin pendientes en los próximos 7 días. <a routerLink="/agenda">Agrega uno</a></p>
+            }
+          </div>
+
+          @if (r.minutos_estudio_hoy > 0) {
+            <p class="estudio-hoy">
+              <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+              Hoy llevas <strong>{{ r.minutos_estudio_hoy }} min</strong> de estudio enfocado.
+            </p>
+          }
+        }
+      </div>
+
+      <!-- Grupo de bienestar -->
+      <div class="columna">
+        <section class="pupi pupi-tarjeta aparecer" style="--retraso: 1">
+          <app-pupi
+            [estado]="estadoPupi()"
+            [etapa]="etapaPupi()"
+            [accesorio]="horaDeDormir() ? 'gorro-noche' : 'usuario'"
+            [interactivo]="true"
+            [tamano]="92"
+          />
+          <div class="pupi__texto">
+            @if (resumen()?.checkin_hoy) {
+              <h2>Hoy te sientes {{ animoHoy()?.etiqueta?.toLowerCase() }}</h2>
+              <p>Gracias por contarle a Pupi. Vuelve mañana para que siga creciendo.</p>
+              <ion-button size="small" fill="outline" routerLink="/tabs/checkin">Ver mi check-in</ion-button>
+            } @else {
+              <h2>¿Cómo te sientes hoy?</h2>
+              <p>Pupi quiere saber de ti. Solo toma un minuto.</p>
+              <ion-button size="small" routerLink="/tabs/checkin">Hacer check-in</ion-button>
+            }
+          </div>
+        </section>
+
+        <!-- Ayuda inmediata -->
+        <a class="calmarme aparecer" style="--retraso: 2" routerLink="/tabs/calma" [queryParams]="{ rapido: 1 }">
+          <ion-icon name="leaf" aria-hidden="true"></ion-icon>
+          <span>
+            <strong>Necesito calmarme</strong>
+            <small>Respira con Pupi un minuto</small>
+          </span>
+          <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
+        </a>
+
+        @if (resumen(); as r) {
+          <p class="racha aparecer" style="--retraso: 3">
+            <ion-icon name="flame" aria-hidden="true"></ion-icon>
+            <span>
+              @if (r.racha > 0) {
+                <strong>{{ r.racha }} {{ r.racha === 1 ? 'día' : 'días' }} seguidos.</strong>
+              }
+              {{ siguienteEtapa() }}
+            </span>
+          </p>
+
+          <!-- Meta de sueño -->
+          @if (horaDeDormir(); as hora) {
+            <div class="dormir aparecer" style="--retraso: 3">
+              <app-pupi estado="tranquilo" etapa="semilla" accesorio="gorro-noche" [tamano]="48" [animado]="false" />
+              <p>
+                <strong>{{ hora.mensaje }}</strong>
+                Deja el celular y descansa: mañana rendirás mejor. 🌙
+              </p>
+            </div>
+          }
+          @if (r.total_checkins > 0) {
+            <button type="button" class="historias-tarjeta aparecer" style="--retraso: 5" (click)="abrirResumen()">
+              <app-pupi estado="feliz" [etapa]="etapaPupi()" [tamano]="46" [animado]="false" />
+              <span>
+                <strong>Tu semana con Pupi</strong>
+                <small>Mira tu resumen de los últimos 7 días</small>
+              </span>
+              <ion-icon name="play-circle" aria-hidden="true"></ion-icon>
+            </button>
+          }
+          @if (r.frase; as frase) {
+            <blockquote class="frase aparecer" style="--retraso: 3">
+              <span>Frase del día</span>
+              <p>{{ frase }}</p>
+            </blockquote>
+          }
+        }
+      </div>
+    </div>
+
+    <!-- Accesos -->
+    <div class="seccion"><h3>Para ti</h3></div>
+    <div class="accesos">
+      @for (a of accesos; track a.ruta) {
+        <a class="acceso" [class]="'acceso acceso--' + a.tono" [routerLink]="a.ruta">
+          <ion-icon [name]="a.icono" aria-hidden="true"></ion-icon>
+          <strong>{{ a.titulo }}</strong>
+          <span>{{ a.texto }}</span>
+        </a>
+      }
+    </div>
+  </div>
+</ion-content>

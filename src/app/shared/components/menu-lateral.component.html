@@ -1,0 +1,35 @@
+<nav class="lateral" aria-label="Navegación principal">
+  <a class="lateral__marca" routerLink="/tabs/inicio">
+    <app-pupi estado="feliz" [tamano]="46" [animado]="false" />
+    <span>EstudiArte</span>
+  </a>
+
+  <a class="lateral__checkin" routerLink="/tabs/checkin" routerLinkActive="activo">
+    <ion-icon name="add" aria-hidden="true"></ion-icon>
+    Hacer check-in
+  </a>
+
+  <ul class="lateral__lista">
+    @for (p of pestanasLaterales; track p.ruta) {
+      <li>
+        <a [routerLink]="p.ruta" routerLinkActive="activo" #rla="routerLinkActive">
+          <ion-icon [name]="rla.isActive ? p.icono : p.icono + '-outline'" aria-hidden="true"></ion-icon>
+          {{ p.etiqueta }}
+        </a>
+      </li>
+    }
+  </ul>
+
+  <ul class="lateral__lista lateral__lista--secundaria">
+    @for (p of secundarias; track p.ruta) {
+      <li>
+        <a [routerLink]="p.ruta" routerLinkActive="activo" #rla2="routerLinkActive">
+          <ion-icon [name]="rla2.isActive ? p.icono : p.icono + '-outline'" aria-hidden="true"></ion-icon>
+          {{ p.etiqueta }}
+        </a>
+      </li>
+    }
+  </ul>
+
+  <p class="lateral__lema">El arte de cuidarte mientras estudias</p>
+</nav>

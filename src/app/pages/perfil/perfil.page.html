@@ -1,0 +1,221 @@
+<ion-header class="ion-no-border solo-movil">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/inicio" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Mi perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Computadora: encabezado con ola, como el resto de las pantallas -->
+  <app-ola class="solo-escritorio">
+    <header class="encabezado">
+      <span class="etiqueta">Mi perfil</span>
+      <app-pupi estado="feliz" etapa="planta" [tamano]="72" [interactivo]="true" />
+      <h1>{{ usuario()?.nombre }}</h1>
+      <p>{{ usuario()?.carrera }} · {{ usuario()?.semestre }}° semestre</p>
+    </header>
+  </app-ola>
+
+  <div class="perfil">
+    <section class="identidad solo-movil">
+      <span class="identidad__avatar" aria-hidden="true">{{ usuario()?.nombre?.charAt(0)?.toUpperCase() }}</span>
+      <div class="identidad__texto">
+        <h2>{{ usuario()?.nombre }}</h2>
+        <p>{{ usuario()?.carrera }} · {{ usuario()?.semestre }}° semestre</p>
+      </div>
+      <app-pupi estado="feliz" etapa="planta" [tamano]="56" [interactivo]="true" />
+    </section>
+
+    <!-- Las tarjetas se agrupan por tema; el orden en pantalla lo fija "order" en el SCSS -->
+    <div class="perfil__columna">
+      <app-armario class="orden-1" />
+
+      <!-- Meta de sueño -->
+      <section class="tarjeta orden-3">
+        <div class="tarjeta__titulo">
+          <app-pupi estado="tranquilo" etapa="semilla" accesorio="gorro-noche" [tamano]="44" [animado]="false" />
+          <div>
+            <h2>Meta de sueño</h2>
+            <p class="nota">Media hora antes, Pupi se pone su gorrito y te recuerda descansar.</p>
+          </div>
+        </div>
+        <ion-input
+          [formControl]="horaDormir"
+          type="time"
+          label="¿A qué hora quieres dormirte?"
+          labelPlacement="stacked"
+          fill="outline"
+          [errorText]="mensajeError(horaDormir, 'hora de dormir')"
+        ></ion-input>
+        <div class="botones">
+          <ion-button (click)="guardarSueno()" [disabled]="guardandoSueno() || horaDormir.pristine">
+            @if (guardandoSueno()) {
+              <ion-spinner name="crescent"></ion-spinner>
+            } @else {
+              Guardar meta
+            }
+          </ion-button>
+          @if (usuario()?.hora_dormir) {
+            <ion-button fill="clear" color="medium" (click)="guardarSueno(true)" [disabled]="guardandoSueno()">
+              Quitar meta
+            </ion-button>
+          }
+        </div>
+      </section>
+
+      <!-- Apariencia -->
+      <section class="tarjeta orden-5">
+        <h2>Apariencia</h2>
+        <ion-segment [value]="tema.preferencia()" (ionChange)="cambiarTema($event.detail.value)" aria-label="Tema de la app">
+          <ion-segment-button value="claro">
+            <ion-icon name="sunny-outline" aria-hidden="true"></ion-icon>
+            <ion-label>Claro</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="oscuro">
+            <ion-icon name="moon-outline" aria-hidden="true"></ion-icon>
+            <ion-label>Oscuro</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="sistema">
+            <ion-icon name="phone-portrait-outline" aria-hidden="true"></ion-icon>
+            <ion-label>Auto</ion-label>
+          </ion-segment-button>
+        </ion-segment>
+        <p class="nota">Auto sigue el modo claro u oscuro de tu teléfono.</p>
+
+        <h3>Tamaño de letra</h3>
+        <ion-segment [value]="tema.letra()" (ionChange)="cambiarLetra($event.detail.value)" aria-label="Tamaño de letra">
+          <ion-segment-button value="normal" aria-label="Normal"><ion-label class="letra-1">Aa</ion-label></ion-segment-button>
+          <ion-segment-button value="grande" aria-label="Grande"><ion-label class="letra-2">Aa</ion-label></ion-segment-button>
+          <ion-segment-button value="muy-grande" aria-label="Muy grande"><ion-label class="letra-3">Aa</ion-label></ion-segment-button>
+        </ion-segment>
+        <p class="nota">Se guarda solo en este dispositivo.</p>
+      </section>
+    </div>
+
+    <div class="perfil__columna">
+      <!-- Datos personales -->
+      <form class="tarjeta orden-2" [formGroup]="formDatos" (ngSubmit)="guardarDatos()" novalidate>
+        <h2>Mis datos</h2>
+
+        <ion-input
+          formControlName="nombre"
+          autocomplete="name"
+          label="Nombre"
+          labelPlacement="floating"
+          fill="outline"
+          [maxlength]="80"
+          [errorText]="mensajeError(formDatos.controls.nombre, 'nombre')"
+        ></ion-input>
+
+        <ion-input
+          formControlName="correo"
+          type="email"
+          inputmode="email"
+          autocomplete="email"
+          label="Correo electrónico"
+          labelPlacement="floating"
+          fill="outline"
+          [maxlength]="120"
+          [errorText]="mensajeError(formDatos.controls.correo, 'correo electrónico')"
+        ></ion-input>
+
+        <ion-input
+          formControlName="carrera"
+          label="Carrera"
+          labelPlacement="floating"
+          fill="outline"
+          [maxlength]="100"
+          [errorText]="mensajeError(formDatos.controls.carrera, 'carrera')"
+        ></ion-input>
+
+        <ion-select
+          formControlName="semestre"
+          label="Semestre"
+          labelPlacement="floating"
+          fill="outline"
+          interface="popover"
+          [errorText]="mensajeError(formDatos.controls.semestre, 'semestre')"
+        >
+          @for (s of semestres; track s) {
+            <ion-select-option [value]="s">{{ s }}° semestre</ion-select-option>
+          }
+        </ion-select>
+
+        <ion-button type="submit" expand="block" [disabled]="guardandoDatos() || formDatos.pristine">
+          @if (guardandoDatos()) {
+            <ion-spinner name="crescent"></ion-spinner>
+          } @else {
+            Guardar cambios
+          }
+        </ion-button>
+      </form>
+
+      <!-- Contraseña -->
+      <form class="tarjeta orden-4" [formGroup]="formPassword" (ngSubmit)="cambiarPassword()" novalidate>
+        <h2>Cambiar contraseña</h2>
+
+        <ion-input
+          formControlName="password_actual"
+          type="password"
+          autocomplete="current-password"
+          label="Contraseña actual"
+          labelPlacement="floating"
+          fill="outline"
+          [maxlength]="72"
+          [errorText]="mensajeError(formPassword.controls.password_actual, 'contraseña actual')"
+        >
+          <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+        </ion-input>
+
+        <ion-input
+          formControlName="password"
+          type="password"
+          autocomplete="new-password"
+          label="Nueva contraseña"
+          labelPlacement="floating"
+          fill="outline"
+          [maxlength]="72"
+          helperText="Mínimo 8 caracteres, con mayúscula, minúscula y número."
+          [errorText]="mensajeError(formPassword.controls.password, 'nueva contraseña')"
+        >
+          <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+        </ion-input>
+
+        <ion-input
+          formControlName="password_confirmacion"
+          type="password"
+          autocomplete="new-password"
+          label="Confirmar contraseña"
+          labelPlacement="floating"
+          fill="outline"
+          [maxlength]="72"
+          [errorText]="mensajeError(formPassword.controls.password_confirmacion, 'confirmación')"
+        >
+          <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+        </ion-input>
+
+        <ion-button type="submit" expand="block" fill="outline" [disabled]="guardandoPassword()">
+          @if (guardandoPassword()) {
+            <ion-spinner name="crescent"></ion-spinner>
+          } @else {
+            Actualizar contraseña
+          }
+        </ion-button>
+      </form>
+    </div>
+
+    <!-- Cuenta -->
+    <div class="acciones">
+      <ion-button expand="block" fill="clear" color="medium" (click)="cerrarSesion()">
+        <ion-icon slot="start" name="log-out-outline"></ion-icon>
+        Cerrar sesión
+      </ion-button>
+      <ion-button expand="block" fill="clear" color="danger" (click)="eliminarCuenta()">
+        <ion-icon slot="start" name="trash-outline"></ion-icon>
+        Eliminar mi cuenta
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

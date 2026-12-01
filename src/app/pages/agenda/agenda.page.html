@@ -1,0 +1,107 @@
+<ion-header class="ion-no-border solo-movil">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/inicio" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Agenda</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-segment [value]="vista()" (ionChange)="cambiarVista($event.detail.value)">
+      <ion-segment-button value="pendientes">
+        <ion-label>Pendientes ({{ totalPendientes() }})</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="completados">
+        <ion-label>Completados</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Computadora: encabezado con ola, como el resto de las pantallas -->
+  <app-ola class="solo-escritorio">
+    <header class="encabezado">
+      <span class="etiqueta">Agenda</span>
+      <h1>Tus pendientes</h1>
+      <ion-segment [value]="vista()" (ionChange)="cambiarVista($event.detail.value)">
+        <ion-segment-button value="pendientes">
+          <ion-label>Pendientes ({{ totalPendientes() }})</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="completados">
+          <ion-label>Completados</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </header>
+  </app-ola>
+
+  <div class="contenedor">
+    <ion-button class="agregar solo-escritorio" expand="block" (click)="abrirFormulario()">
+      <ion-icon slot="start" name="add"></ion-icon>
+      Agregar pendiente
+    </ion-button>
+
+    @if (cargando()) {
+      <div class="estado"><ion-spinner name="crescent"></ion-spinner></div>
+    } @else if (errorCarga()) {
+      <div class="estado">
+        <p>No pudimos cargar tu agenda. Revisa tu conexión.</p>
+        <ion-button fill="outline" (click)="cargar()">
+          <ion-icon slot="start" name="refresh-outline"></ion-icon>
+          Reintentar
+        </ion-button>
+      </div>
+    } @else if (!grupos().length) {
+      <div class="estado">
+        @if (vista() === 'pendientes') {
+          <app-pupi estado="tranquilo" etapa="planta" [tamano]="96" />
+          <p><strong>No tienes pendientes.</strong></p>
+          <p>Agrega tus exámenes y entregas para organizar tu semestre.</p>
+          <ion-button (click)="abrirFormulario()">
+            <ion-icon slot="start" name="add"></ion-icon>
+            Agregar pendiente
+          </ion-button>
+        } @else {
+          <app-pupi estado="contento" etapa="semilla" [tamano]="80" />
+          <p>Aún no has completado pendientes.</p>
+        }
+      </div>
+    } @else {
+      @for (g of grupos(); track g.titulo) {
+        <ion-list [inset]="true">
+          <ion-list-header [class.vencido]="g.vencido">
+            <ion-label>{{ g.titulo }}</ion-label>
+          </ion-list-header>
+          @for (e of g.eventos; track e.id) {
+            <ion-item [button]="true" [detail]="false" (click)="abrirFormulario(e)">
+              <ion-checkbox
+                slot="start"
+                [checked]="e.completado"
+                (click)="alternarCompletado(e, $event)"
+                [attr.aria-label]="(e.completado ? 'Marcar como pendiente: ' : 'Marcar como completado: ') + e.titulo"
+              ></ion-checkbox>
+              <ion-label [class.hecho]="e.completado">
+                <h2>{{ e.titulo }}</h2>
+                <p>
+                  <ion-icon [name]="tipo(e).icono" aria-hidden="true"></ion-icon>
+                  {{ tipo(e).etiqueta }} · {{ e.materia }}
+                  @if (e.hora) {
+                    · {{ e.hora }}
+                  }
+                </p>
+                @if (!e.completado) {
+                  <p class="meta" [class.vencido]="g.vencido">{{ faltan(e) }} · {{ dificultad(e) }}</p>
+                }
+              </ion-label>
+            </ion-item>
+          }
+        </ion-list>
+      }
+    }
+  </div>
+
+  <ion-fab slot="fixed" class="solo-movil" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="abrirFormulario()" aria-label="Agregar pendiente">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

@@ -1,0 +1,93 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="cerrar()">Cancelar</ion-button>
+    </ion-buttons>
+    <ion-title>{{ evento ? 'Editar pendiente' : 'Nuevo pendiente' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+    <ion-input
+      formControlName="titulo"
+      label="Título"
+      labelPlacement="floating"
+      fill="outline"
+      placeholder="Ej. Segundo parcial"
+      [maxlength]="100"
+      [errorText]="error('titulo', 'título')"
+    ></ion-input>
+
+    <div class="fila">
+      <ion-select
+        formControlName="tipo"
+        label="Tipo"
+        labelPlacement="floating"
+        fill="outline"
+        interface="popover"
+        [errorText]="error('tipo', 'tipo')"
+      >
+        @for (t of tipos; track t.valor) {
+          <ion-select-option [value]="t.valor">{{ t.etiqueta }}</ion-select-option>
+        }
+      </ion-select>
+
+      <ion-input
+        formControlName="materia"
+        label="Materia"
+        labelPlacement="floating"
+        fill="outline"
+        [maxlength]="80"
+        [errorText]="error('materia', 'materia')"
+      ></ion-input>
+    </div>
+
+    <div class="fila">
+      <ion-input
+        formControlName="fecha"
+        type="date"
+        label="Fecha"
+        labelPlacement="stacked"
+        fill="outline"
+        [min]="hoy"
+        [max]="maxFecha"
+        [errorText]="error('fecha', 'fecha')"
+      ></ion-input>
+
+      <ion-input
+        formControlName="hora"
+        type="time"
+        label="Hora (opcional)"
+        labelPlacement="stacked"
+        fill="outline"
+      ></ion-input>
+    </div>
+
+    <div>
+      <h3>Dificultad</h3>
+      <ion-segment formControlName="dificultad">
+        @for (d of dificultades; track d.valor) {
+          <ion-segment-button [value]="d.valor">
+            <ion-label>{{ d.etiqueta }}</ion-label>
+          </ion-segment-button>
+        }
+      </ion-segment>
+      @if (form.controls.dificultad.touched && form.controls.dificultad.invalid) {
+        <ion-note color="danger">{{ error('dificultad', 'dificultad') }}</ion-note>
+      }
+    </div>
+
+    <ion-button type="submit" expand="block" [disabled]="guardando()">
+      @if (guardando()) {
+        <ion-spinner name="crescent"></ion-spinner>
+      } @else {
+        Guardar
+      }
+    </ion-button>
+
+    @if (evento) {
+      <ion-button expand="block" fill="clear" color="danger" (click)="eliminar()">Eliminar</ion-button>
+    }
+  </form>
+</ion-content>

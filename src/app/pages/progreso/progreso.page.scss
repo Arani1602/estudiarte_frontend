@@ -1,0 +1,351 @@
+// Estilos provisionales: el diseño final se definirá al terminar la funcionalidad.
+// Gráficas de una sola serie: un solo color (primario), sin leyenda, ejes discretos.
+
+.encabezado {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: calc(16px + var(--ion-safe-area-top, 0px)) 20px 4px;
+  text-align: center;
+
+  h1 {
+    margin: 4px 0 14px;
+    font-size: 1.5rem;
+  }
+
+  ion-segment {
+    --background: color-mix(in srgb, var(--ea-fondo) 70%, transparent);
+  }
+}
+
+.etiqueta {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ea-verde);
+}
+
+.contenedor {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 52px 16px 110px;
+}
+
+.estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 16px;
+  text-align: center;
+
+  p {
+    margin: 0;
+  }
+}
+
+.bloque {
+  margin-bottom: 14px;
+  padding: 16px;
+  border-radius: var(--ea-radio);
+  background: var(--ea-superficie);
+
+  h2 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+}
+
+.nota {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  color: var(--ea-texto-suave);
+}
+
+// --- Cifras principales ---
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.cifra {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 12px;
+  border-radius: var(--ea-radio);
+  background: var(--ea-menta);
+
+  &:nth-child(2) {
+    background: var(--ea-durazno);
+    color: var(--ea-durazno-texto);
+  }
+
+  &:nth-child(3) {
+    background: var(--ea-salvia);
+  }
+
+  &__valor {
+    font-size: 1.5rem;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  &__etiqueta {
+    font-size: 0.72rem;
+    font-weight: 700;
+    opacity: 0.8;
+  }
+}
+
+// --- Estudio y pendientes del periodo ---
+.logros-estudio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -12px 0 16px;
+
+  p {
+    flex: 1 1 200px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: var(--ea-radio-sm);
+    background: var(--ea-superficie);
+    font-size: 0.88rem;
+  }
+
+  ion-icon {
+    flex-shrink: 0;
+    font-size: 20px;
+    color: var(--ea-verde);
+  }
+}
+
+// --- Gráfica de barras por día ---
+.detalle {
+  min-height: 1.2em;
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  color: var(--ea-texto-suave);
+}
+
+.grafica {
+  display: flex;
+  gap: 6px;
+  height: 180px;
+
+  // Marcas del eje Y en la misma escala que las barras (valor / 5)
+  &__guias {
+    position: relative;
+    width: 10px;
+    margin-bottom: 20px; // alto del eje X
+    font-size: 0.7rem;
+    color: var(--ea-texto-suave);
+
+    span {
+      position: absolute;
+      right: 0;
+      transform: translateY(50%);
+    }
+  }
+
+  &__lineas {
+    position: absolute;
+    inset: 0 0 20px 0;
+    pointer-events: none;
+
+    span {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 1px dashed var(--ea-borde);
+    }
+  }
+
+  &__barras {
+    position: relative;
+    flex: 1;
+    display: flex;
+    gap: 2px; // separación entre barras
+    min-width: 0;
+  }
+}
+
+.columna {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+
+  &__area {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    border-bottom: 2px solid var(--ea-borde);
+  }
+
+  &__barra {
+    width: 100%;
+    max-width: 28px;
+    border-radius: 8px 8px 3px 3px;
+    background: var(--ea-salvia);
+  }
+
+  &__vacia {
+    width: 6px;
+    height: 6px;
+    margin-bottom: 4px;
+    border-radius: 50%;
+    background: var(--ea-borde);
+  }
+
+  &__eje {
+    height: 20px;
+    padding-top: 4px;
+    font-size: 0.65rem;
+    color: var(--ea-texto-suave);
+    white-space: nowrap;
+    overflow: visible;
+  }
+
+  &--activa .columna__barra,
+  &:hover .columna__barra {
+    background: var(--ea-bosque);
+  }
+}
+
+.grafica--mes .columna__vacia {
+  width: 4px;
+  height: 4px;
+}
+
+// --- Barras horizontales (factores, sueño, carga) ---
+.filas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 110px 1fr 74px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+
+  &__nombre {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__pista {
+    height: 12px;
+    border-radius: 6px;
+    background: var(--ea-superficie-2);
+    overflow: hidden;
+  }
+
+  &__barra {
+    display: block;
+    height: 100%;
+    border-radius: 6px;
+    background: var(--ea-verde);
+  }
+
+  &__valor {
+    text-align: right;
+    font-weight: 600;
+
+    small {
+      font-weight: 400;
+      color: var(--ea-texto-suave);
+    }
+  }
+}
+
+// --- Hallazgos ---
+.hallazgos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 12px;
+    border-radius: var(--ea-radio-sm);
+    background: var(--ea-superficie-2);
+    font-size: 0.9rem;
+  }
+
+  ion-icon {
+    flex-shrink: 0;
+    padding: 8px;
+    border-radius: 50%;
+    font-size: 18px;
+    background: var(--ea-menta);
+    color: var(--ea-bosque);
+  }
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 360px) {
+  .fila {
+    grid-template-columns: 90px 1fr 64px;
+  }
+
+  .cifra__valor {
+    font-size: 1.1rem;
+  }
+}
+
+.ver-historia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 12px;
+  border: 0;
+  border-radius: var(--ea-radio);
+  background: var(--ea-bosque);
+  color: var(--ea-fondo);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+
+  ion-icon {
+    font-size: 22px;
+  }
+}
+

@@ -1,0 +1,287 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+@import '@ionic/angular/css/palettes/dark.class.css';
+/* @import '@ionic/angular/css/palettes/dark.system.css'; */
+
+/* =====================================================================
+ * EstudiArte · Estilos base (ver colores en theme/variables.scss)
+ * ===================================================================== */
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+ion-content {
+  --background: var(--ea-fondo);
+}
+
+ion-toolbar {
+  --border-width: 0 !important;
+  --min-height: 56px;
+}
+
+ion-title {
+  font-weight: 800;
+}
+
+/* Botones: redondeados, sin mayúsculas */
+ion-button {
+  --border-radius: 16px;
+  --box-shadow: none;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 800;
+  min-height: 46px;
+}
+
+ion-button[size='small'] {
+  min-height: 34px;
+}
+
+ion-button[fill='outline'] {
+  --border-width: 2px;
+}
+
+/* Campos de formulario */
+ion-input[fill='outline'],
+ion-textarea[fill='outline'],
+ion-select[fill='outline'] {
+  --background: var(--ea-superficie-2);
+  --border-color: var(--ea-borde);
+  --border-radius: 14px !important;
+  --highlight-color-focused: var(--ion-color-secondary);
+}
+
+/* Tarjetas */
+ion-card {
+  --background: var(--ea-superficie);
+  border-radius: var(--ea-radio);
+  box-shadow: none;
+  margin: 0;
+}
+
+/* Chips */
+ion-chip {
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+/* Segmentos */
+ion-segment {
+  --background: var(--ea-superficie);
+  border-radius: 14px;
+  padding: 3px;
+}
+
+ion-segment-button {
+  --indicator-color: var(--ea-superficie-2);
+  --color: var(--ea-texto-suave);
+  --color-checked: var(--ea-texto);
+  --indicator-box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  --border-radius: 11px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 700;
+  min-height: 36px;
+}
+
+/* Avisos y alertas */
+ion-toast {
+  --border-radius: 16px;
+  --box-shadow: var(--ea-sombra);
+  font-weight: 700;
+}
+
+// Computadora: el aviso se centra sobre el contenido (no sobre el menú lateral) y es compacto
+@media (min-width: 992px) {
+  ion-app.con-menu ion-toast {
+    left: 248px;
+    right: 0;
+    width: auto;
+  }
+
+  ion-toast {
+    --width: 440px;
+    --max-width: calc(100% - 32px);
+  }
+}
+
+ion-alert {
+  --background: var(--ea-superficie-2);
+
+  .alert-wrapper {
+    border-radius: 22px !important;
+  }
+
+  .alert-title {
+    font-weight: 800 !important;
+  }
+
+  .alert-button {
+    text-transform: none !important;
+    font-weight: 800 !important;
+    border-radius: 12px !important;
+  }
+}
+
+ion-modal {
+  --border-radius: 24px;
+}
+
+ion-popover {
+  --background: var(--ea-superficie-2);
+}
+
+/* Utilidad: oculto visualmente pero disponible para lectores de pantalla */
+.solo-lectores {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* =====================================================================
+ * Ventanas especiales
+ * ===================================================================== */
+
+/* Celebración ("¡Pupi creció!"): tarjeta centrada con alto automático */
+ion-modal.modal-celebracion {
+  --width: min(340px, 90vw);
+  --height: auto;
+  --border-radius: 28px;
+
+  .ion-page {
+    position: relative;
+    display: block;
+    contain: content;
+  }
+}
+
+/* Historias: pantalla completa en el celular, tipo tarjeta en pantallas grandes */
+ion-modal.modal-historias {
+  --width: min(440px, 100vw);
+  --height: min(800px, 100%);
+  --border-radius: 0;
+
+  @media (min-width: 600px) {
+    --border-radius: 28px;
+  }
+}
+
+/* =====================================================================
+ * Microanimaciones
+ * ===================================================================== */
+
+/* Rebote al presionar */
+ion-button,
+.acceso,
+.animo,
+.chip,
+.accion,
+.tecnica,
+.pupi-tarjeta,
+.historias-tarjeta {
+  transition: transform 0.12s ease;
+}
+
+ion-button:active,
+.acceso:active,
+.animo:active,
+.chip:active,
+.accion:active,
+.tecnica:active,
+.historias-tarjeta:active {
+  transform: scale(0.96);
+}
+
+/* Entrada suave y escalonada: style="--retraso: 2" */
+.aparecer {
+  animation: aparecer 0.5s ease-out both;
+  animation-delay: calc(var(--retraso, 0) * 70ms);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aparecer {
+    animation: none;
+  }
+
+  ion-button:active,
+  .acceso:active,
+  .animo:active,
+  .chip:active,
+  .accion:active,
+  .tecnica:active,
+  .historias-tarjeta:active {
+    transform: none;
+  }
+}
+
+// Computadora: el contenido deja espacio al menú lateral (MenuLateralComponent)
+@media (min-width: 992px) {
+  ion-app.con-menu > ion-router-outlet {
+    left: 248px;
+    width: auto;
+  }
+}
+
+// Mostrar u ocultar según el tamaño de pantalla (computadora = 992 px o más)
+@media (max-width: 991.98px) {
+  .solo-escritorio {
+    display: none !important;
+  }
+}
+
+@media (min-width: 992px) {
+  .solo-movil {
+    display: none !important;
+  }
+}

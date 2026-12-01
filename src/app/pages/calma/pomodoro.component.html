@@ -1,0 +1,149 @@
+<section class="pomodoro">
+  <p class="descripcion">
+    Estudia en bloques de concentración con descansos cortos. Cada {{ pomodoro.config().ciclosParaLargo }} sesiones,
+    un descanso largo.
+  </p>
+
+  <!-- Reloj -->
+  <div class="reloj" [class.reloj--descanso]="enDescanso()">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <circle class="reloj__fondo" cx="100" cy="100" r="90" />
+      <circle
+        class="reloj__avance"
+        cx="100"
+        cy="100"
+        r="90"
+        [attr.stroke-dasharray]="circunferencia"
+        [attr.stroke-dashoffset]="desfase()"
+      />
+    </svg>
+    <div class="reloj__centro">
+      <span class="reloj__fase">{{ nombreFase() }}</span>
+      <span class="reloj__tiempo" role="timer" [attr.aria-label]="nombreFase() + ': ' + pomodoro.texto()">
+        {{ pomodoro.texto() }}
+      </span>
+      <span class="reloj__ciclos">Sesiones hoy: {{ pomodoro.ciclos() }}</span>
+    </div>
+  </div>
+
+  @if (!enDescanso() && pomodoro.estado() === 'corriendo') {
+    <div class="estudiando">
+      <app-pupi estado="tranquilo" etapa="planta" accesorio="libro" [tamano]="58" />
+      <p>Pupi estudia contigo. ¡Concéntrate!</p>
+    </div>
+  }
+
+  @if (enDescanso()) {
+    <div class="pausa-activa">
+      <app-pupi estado="feliz" etapa="planta" [tamano]="48" [animado]="false" />
+      <p><strong>Pausa activa:</strong> {{ pausaActiva() }}</p>
+    </div>
+  }
+
+  <!-- ¿Para qué estudias? (plan de estudio) -->
+  @if (plan().length) {
+    <div class="para-que">
+      <ion-select
+        [value]="pomodoro.eventoId()"
+        (ionChange)="elegirEvento($event.detail.value)"
+        label="¿Para qué estudias?"
+        labelPlacement="stacked"
+        fill="outline"
+        interface="popover"
+      >
+        <ion-select-option [value]="null">Estudio general</ion-select-option>
+        @for (p of plan(); track p.evento.id) {
+          <ion-select-option [value]="p.evento.id">{{ p.evento.titulo }} · {{ p.evento.materia }}</ion-select-option>
+        }
+      </ion-select>
+      @if (planElegido(); as p) {
+        <p class="para-que__avance">
+          Plan de hoy: <strong>{{ p.hoy_hechas }} de {{ p.hoy_objetivo }}</strong> sesiones
+          · {{ p.hechas }} de {{ p.total }} en total
+        </p>
+      }
+    </div>
+  }
+
+  <!-- Controles -->
+  <div class="controles">
+    @if (pomodoro.estado() === 'corriendo') {
+      <ion-button (click)="pomodoro.pausar()">
+        <ion-icon slot="start" name="pause"></ion-icon>
+        Pausar
+      </ion-button>
+    } @else {
+      <ion-button (click)="pomodoro.iniciar()">
+        <ion-icon slot="start" name="play"></ion-icon>
+        {{ pomodoro.estado() === 'pausado' ? 'Continuar' : 'Iniciar' }}
+      </ion-button>
+    }
+    <ion-button fill="outline" (click)="pomodoro.saltar()" aria-label="Saltar a la siguiente fase">
+      <ion-icon slot="icon-only" name="play-skip-forward"></ion-icon>
+    </ion-button>
+    <ion-button fill="outline" color="medium" (click)="pomodoro.reiniciar()" aria-label="Reiniciar">
+      <ion-icon slot="icon-only" name="refresh"></ion-icon>
+    </ion-button>
+  </div>
+
+  <!-- Configuración -->
+  <div class="config">
+    <h3>Tiempos</h3>
+    <ion-segment [value]="mostrarPersonalizado() ? 'personalizado' : presetActual()" (ionChange)="elegirPreset($event.detail.value)">
+      @for (p of presets; track p.clave) {
+        <ion-segment-button [value]="p.clave"><ion-label>{{ p.nombre }}</ion-label></ion-segment-button>
+      }
+      <ion-segment-button value="personalizado"><ion-label>Otro</ion-label></ion-segment-button>
+    </ion-segment>
+
+    @if (mostrarPersonalizado()) {
+      <form [formGroup]="form" (ngSubmit)="guardarPersonalizado()" novalidate class="personalizado">
+        <ion-input
+          formControlName="enfoque"
+          type="number"
+          inputmode="numeric"
+          label="Enfoque (min)"
+          labelPlacement="stacked"
+          fill="outline"
+          [min]="limites.enfoque.min"
+          [max]="limites.enfoque.max"
+          [helperText]="limites.enfoque.min + ' a ' + limites.enfoque.max"
+          [errorText]="error('enfoque', 'enfoque')"
+        ></ion-input>
+        <ion-input
+          formControlName="descanso"
+          type="number"
+          inputmode="numeric"
+          label="Descanso (min)"
+          labelPlacement="stacked"
+          fill="outline"
+          [min]="limites.descanso.min"
+          [max]="limites.descanso.max"
+          [helperText]="limites.descanso.min + ' a ' + limites.descanso.max"
+          [errorText]="error('descanso', 'descanso')"
+        ></ion-input>
+        <ion-input
+          formControlName="descansoLargo"
+          type="number"
+          inputmode="numeric"
+          label="Descanso largo (min)"
+          labelPlacement="stacked"
+          fill="outline"
+          [min]="limites.descansoLargo.min"
+          [max]="limites.descansoLargo.max"
+          [helperText]="limites.descansoLargo.min + ' a ' + limites.descansoLargo.max"
+          [errorText]="error('descansoLargo', 'descanso largo')"
+        ></ion-input>
+        <ion-button type="submit" expand="block" fill="outline">Aplicar</ion-button>
+      </form>
+    } @else {
+      <p class="resumen-config">
+        Enfoque {{ pomodoro.config().enfoque }} min · Descanso {{ pomodoro.config().descanso }} min · Largo
+        {{ pomodoro.config().descansoLargo }} min
+      </p>
+    }
+    @if (pomodoro.estado() !== 'detenido') {
+      <p class="nota">Los nuevos tiempos se aplican a partir de la siguiente fase.</p>
+    }
+  </div>
+</section>

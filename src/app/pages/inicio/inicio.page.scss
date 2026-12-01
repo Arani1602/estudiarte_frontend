@@ -1,0 +1,548 @@
+// --- Encabezado con ola ---------------------------------------------
+.encabezado {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: calc(14px + var(--ion-safe-area-top, 0px)) 20px 4px;
+
+  &__fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  h1 {
+    margin: 0 0 14px;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--ea-texto);
+  }
+}
+
+.marca {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--ea-bosque);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ea-bosque);
+  color: var(--ea-fondo);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.saludo {
+  margin: 14px 0 0;
+  font-weight: 700;
+  color: var(--ea-texto-suave);
+}
+
+// Tira de la semana
+.semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 0;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ea-fondo) 70%, transparent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ea-texto-suave);
+  text-transform: capitalize;
+
+  strong {
+    font-size: 0.95rem;
+    color: var(--ea-texto);
+  }
+
+  &--hecho {
+    background: var(--ea-salvia);
+    color: var(--ea-texto);
+  }
+
+  &--hoy {
+    outline: 2px solid var(--ea-bosque);
+    outline-offset: -2px;
+  }
+}
+
+// --- Contenido ----------------------------------------------------------
+.contenido {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 52px 16px 110px;
+}
+
+.aviso-conexion {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ea-texto-suave);
+}
+
+// Tarjeta de Pupi
+.pupi {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 16px;
+  border-radius: var(--ea-radio);
+  background: var(--ea-superficie);
+
+  app-pupi {
+    flex-shrink: 0;
+  }
+
+  h2 {
+    margin: 0 0 4px;
+    font-size: 1.15rem;
+  }
+
+  p {
+    margin: 0 0 10px;
+    font-size: 0.88rem;
+    color: var(--ea-texto-suave);
+  }
+}
+
+.racha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 4px 0;
+  font-size: 0.88rem;
+  color: var(--ea-texto-suave);
+
+  ion-icon {
+    flex-shrink: 0;
+    font-size: 20px;
+    color: #e3a857;
+  }
+
+  strong {
+    color: var(--ea-texto);
+  }
+}
+
+.frase {
+  margin: 18px 0 0;
+  padding: 16px 18px;
+  border-radius: var(--ea-radio);
+  background: var(--ea-durazno);
+  color: var(--ea-durazno-texto);
+
+  span {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.8;
+  }
+
+  p {
+    margin: 4px 0 0;
+    font-size: 1.02rem;
+    font-weight: 700;
+  }
+}
+
+.seccion {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 26px 4px 10px;
+
+  h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  a {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--ea-bosque);
+    text-decoration: none;
+  }
+}
+
+.semana-cargada {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 12px 14px;
+  border-radius: var(--ea-radio-sm);
+  font-size: 0.85rem;
+  background: color-mix(in srgb, var(--ion-color-warning) 22%, var(--ea-fondo));
+
+  ion-icon {
+    flex-shrink: 0;
+    font-size: 18px;
+    color: var(--ion-color-warning-shade);
+  }
+}
+
+.pendientes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 16px;
+    border-radius: var(--ea-radio-sm);
+    background: var(--ea-superficie);
+    color: var(--ea-texto);
+    text-decoration: none;
+  }
+
+  &__fecha {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ea-verde);
+  }
+
+  &__detalle {
+    font-size: 0.85rem;
+    color: var(--ea-texto-suave);
+  }
+}
+
+.vacio {
+  margin: 0 4px;
+  font-size: 0.9rem;
+  color: var(--ea-texto-suave);
+
+  a {
+    font-weight: 800;
+    color: var(--ea-bosque);
+  }
+}
+
+// Accesos en tarjetas pastel
+.accesos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.acceso {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 112px;
+  padding: 14px;
+  border-radius: var(--ea-radio);
+  color: var(--ea-texto);
+  text-decoration: none;
+
+  ion-icon {
+    font-size: 24px;
+    margin-bottom: auto;
+    color: var(--ea-bosque);
+  }
+
+  strong {
+    margin-top: 12px;
+    font-size: 0.95rem;
+  }
+
+  span {
+    font-size: 0.8rem;
+    color: var(--ea-texto-suave);
+  }
+
+  &--menta {
+    background: var(--ea-menta);
+  }
+
+  &--durazno {
+    background: var(--ea-durazno);
+
+    ion-icon,
+    strong,
+    span {
+      color: var(--ea-durazno-texto);
+    }
+  }
+
+  &--salvia {
+    background: var(--ea-salvia);
+  }
+
+  &--marfil {
+    background: var(--ea-superficie);
+  }
+}
+
+@media (max-width: 360px) {
+  .encabezado {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .semana {
+    gap: 4px;
+  }
+
+  .pupi {
+    gap: 10px;
+  }
+}
+
+// Tarjeta del resumen semanal (abre las historias)
+.historias-tarjeta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: var(--ea-radio);
+  background: var(--ea-bosque);
+  color: var(--ea-fondo);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  span {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  strong {
+    font-size: 1rem;
+    font-weight: 900;
+  }
+
+  small {
+    font-size: 0.8rem;
+    opacity: 0.85;
+  }
+
+  ion-icon {
+    font-size: 30px;
+    color: var(--ea-salvia);
+  }
+}
+
+// --- Necesito calmarme ----------------------------------------------------
+.calmarme {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: var(--ea-radio);
+  background: var(--ea-menta);
+  color: var(--ea-texto);
+  text-decoration: none;
+  transition: transform 0.12s ease;
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  > ion-icon:first-child {
+    flex-shrink: 0;
+    padding: 9px;
+    border-radius: 50%;
+    font-size: 20px;
+    background: var(--ea-bosque);
+    color: var(--ea-fondo);
+  }
+
+  span {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  small {
+    color: var(--ea-texto-suave);
+  }
+}
+
+// --- Hora de dormir -------------------------------------------------------
+.dormir {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--ea-radio-sm);
+  background: color-mix(in srgb, #8e9ed6 22%, var(--ea-fondo));
+
+  p {
+    margin: 0;
+    font-size: 0.85rem;
+  }
+
+  strong {
+    display: block;
+  }
+}
+
+// --- Plan de estudio de hoy -----------------------------------------------
+.plan {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: var(--ea-radio);
+  background: var(--ea-superficie);
+
+  &__titulo {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 8px;
+
+    h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    a {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--ea-bosque);
+      text-decoration: none;
+    }
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--ea-borde);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  &__evento {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    span {
+      font-size: 0.8rem;
+      color: var(--ea-texto-suave);
+    }
+  }
+
+  &__sesiones {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  &__nota {
+    margin: 8px 0 0;
+    font-size: 0.75rem;
+    color: var(--ea-texto-suave);
+  }
+}
+
+.sesion {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--ea-salvia);
+
+  &--hecha {
+    background: var(--ea-verde);
+    border-color: var(--ea-verde);
+  }
+}
+
+.estudio-hoy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 4px 0;
+  font-size: 0.88rem;
+  color: var(--ea-texto-suave);
+
+  ion-icon {
+    font-size: 18px;
+    color: var(--ea-verde);
+  }
+
+  strong {
+    color: var(--ea-texto);
+  }
+}
+
+// --- Orden en el celular ------------------------------------------------------
+// Las tarjetas se agrupan en el HTML por tema (estudio / bienestar); aquí se fija el orden en que se ven.
+.columnas {
+  display: flex;
+  flex-direction: column;
+}
+
+.columna {
+  display: contents;
+}
+
+.pupi-tarjeta {
+  order: 1;
+}
+.calmarme {
+  order: 2;
+}
+.racha {
+  order: 3;
+}
+.dormir {
+  order: 4;
+}
+.plan {
+  order: 5;
+}
+.historias-tarjeta {
+  order: 6;
+}
+.frase {
+  order: 7;
+}
+.bloque-pendientes {
+  order: 8;
+}
+.estudio-hoy {
+  order: 9;
+}

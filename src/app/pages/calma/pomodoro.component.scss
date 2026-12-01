@@ -1,0 +1,145 @@
+// Estilos provisionales: el diseño final se definirá al terminar la funcionalidad.
+
+.pomodoro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.descripcion,
+.nota,
+.resumen-config {
+  margin: 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ion-color-medium);
+}
+
+.reloj {
+  position: relative;
+  width: min(240px, 68vw);
+  aspect-ratio: 1;
+  margin: 0 auto;
+
+  svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  circle {
+    fill: none;
+    stroke-width: 12;
+  }
+
+  &__fondo {
+    stroke: var(--ea-superficie);
+  }
+
+  &__avance {
+    stroke: var(--ea-bosque);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.25s linear;
+  }
+
+  &--descanso &__avance {
+    stroke: var(--ea-durazno);
+  }
+
+  &__centro {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  &__fase {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--ea-verde);
+  }
+
+  &__tiempo {
+    font-size: 2.8rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__ciclos {
+    font-size: 0.8rem;
+    color: var(--ion-color-medium);
+  }
+}
+
+.pausa-activa {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--ea-radio);
+  background: var(--ea-durazno);
+  color: var(--ea-durazno-texto);
+
+  p {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+}
+
+.controles {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.config {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+}
+
+.personalizado {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.estudiando {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  p {
+    margin: 0;
+    font-weight: 700;
+    color: var(--ea-texto-suave);
+  }
+}
+
+.para-que {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  &__avance {
+    margin: 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--ea-texto-suave);
+
+    strong {
+      color: var(--ea-bosque);
+    }
+  }
+}

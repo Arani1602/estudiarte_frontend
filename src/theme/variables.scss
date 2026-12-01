@@ -1,0 +1,167 @@
+// =====================================================================
+//  EstudiArte · Tema
+//  Paleta pastel de crema a verde. Modo claro y modo nocturno.
+//  Los componentes usan los tokens --ea-* (propios) y los colores de Ionic.
+// =====================================================================
+
+:root {
+  // --- Tokens propios -------------------------------------------------
+  --ea-fondo: #fbf7ee; // crema: fondo general
+  --ea-superficie: #f3eddd; // marfil: tarjetas
+  --ea-superficie-2: #fffdf8; // campos de formulario, tarjetas elevadas
+  --ea-menta: #ddebd3; // tarjetas destacadas, ola del encabezado
+  --ea-salvia: #b5cda8; // acentos suaves, días con check-in
+  --ea-verde: #6e9b74; // íconos, detalles
+  --ea-bosque: #3f6650; // botones y títulos
+  --ea-texto: #2e3b33;
+  --ea-texto-suave: #5d6b61;
+  --ea-durazno: #f4c9a8; // acento cálido
+  --ea-durazno-texto: #6e4326;
+  --ea-borde: rgba(46, 59, 51, 0.12);
+  --ea-barra: #2e3b33; // barra inferior
+  --ea-barra-texto: #ddebd3;
+  --ea-sombra: 0 6px 20px rgba(63, 102, 80, 0.1);
+  --ea-radio: 22px;
+  --ea-radio-sm: 14px;
+
+  // --- Ionic: fondos y texto -----------------------------------------
+  --ion-background-color: var(--ea-fondo);
+  --ion-background-color-rgb: 251, 247, 238;
+  --ion-text-color: var(--ea-texto);
+  --ion-text-color-rgb: 46, 59, 51;
+  --ion-toolbar-background: var(--ea-fondo);
+  --ion-toolbar-color: var(--ea-texto);
+  --ion-item-background: transparent;
+  --ion-card-background: var(--ea-superficie);
+  --ion-border-color: var(--ea-borde);
+  --ion-font-family: 'Nunito Variable', 'Nunito', system-ui, sans-serif;
+
+  // --- Ionic: colores --------------------------------------------------
+  --ion-color-primary: #3f6650;
+  --ion-color-primary-rgb: 63, 102, 80;
+  --ion-color-primary-contrast: #fbf7ee;
+  --ion-color-primary-contrast-rgb: 251, 247, 238;
+  --ion-color-primary-shade: #375a46;
+  --ion-color-primary-tint: #527562;
+
+  --ion-color-secondary: #6e9b74;
+  --ion-color-secondary-rgb: 110, 155, 116;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #618866;
+  --ion-color-secondary-tint: #7da582;
+
+  --ion-color-tertiary: #f4c9a8;
+  --ion-color-tertiary-rgb: 244, 201, 168;
+  --ion-color-tertiary-contrast: #6e4326;
+  --ion-color-tertiary-contrast-rgb: 110, 67, 38;
+  --ion-color-tertiary-shade: #d7b194;
+  --ion-color-tertiary-tint: #f5ceb1;
+
+  --ion-color-success: #5e9b6a;
+  --ion-color-success-rgb: 94, 155, 106;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #53885d;
+  --ion-color-success-tint: #6ea579;
+
+  --ion-color-warning: #e3a857;
+  --ion-color-warning-rgb: 227, 168, 87;
+  --ion-color-warning-contrast: #2e3b33;
+  --ion-color-warning-contrast-rgb: 46, 59, 51;
+  --ion-color-warning-shade: #c8944d;
+  --ion-color-warning-tint: #e6b168;
+
+  --ion-color-danger: #c0594c;
+  --ion-color-danger-rgb: 192, 89, 76;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #a94e43;
+  --ion-color-danger-tint: #c66a5e;
+
+  --ion-color-medium: #6f7c72;
+  --ion-color-medium-rgb: 111, 124, 114;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #626d64;
+  --ion-color-medium-tint: #7d8980;
+
+  --ion-color-light: #f3eddd;
+  --ion-color-light-rgb: 243, 237, 221;
+  --ion-color-light-contrast: #2e3b33;
+  --ion-color-light-contrast-rgb: 46, 59, 51;
+  --ion-color-light-shade: #d6d1c2;
+  --ion-color-light-tint: #f4efe0;
+}
+
+// =====================================================================
+//  Modo nocturno: verdes bosque profundos y texto crema
+//  Se activa con la clase .ion-palette-dark en <html> (ver TemaService)
+// =====================================================================
+:root.ion-palette-dark {
+    --ea-fondo: #141c17;
+    --ea-superficie: #1e2a22;
+    --ea-superficie-2: #25342b;
+    --ea-menta: #2a3e31;
+    --ea-salvia: #3e5a48;
+    --ea-verde: #8fbc95;
+    --ea-bosque: #b5d4ab;
+    --ea-texto: #f1ecdd;
+    --ea-texto-suave: #b3bdb0;
+    --ea-durazno: #e7b38c;
+    --ea-durazno-texto: #2b1a0e;
+    --ea-borde: rgba(241, 236, 221, 0.12);
+    --ea-barra: #0d130f;
+    --ea-barra-texto: #b5d4ab;
+    --ea-sombra: 0 6px 20px rgba(0, 0, 0, 0.35);
+
+    --ion-background-color: var(--ea-fondo);
+    --ion-background-color-rgb: 20, 28, 23;
+    --ion-text-color: var(--ea-texto);
+    --ion-text-color-rgb: 241, 236, 221;
+    --ion-toolbar-background: var(--ea-fondo);
+    --ion-toolbar-color: var(--ea-texto);
+    --ion-card-background: var(--ea-superficie);
+
+    --ion-color-primary: #a7cf9f;
+    --ion-color-primary-rgb: 167, 207, 159;
+    --ion-color-primary-contrast: #14201a;
+    --ion-color-primary-contrast-rgb: 20, 32, 26;
+    --ion-color-primary-shade: #93b68c;
+    --ion-color-primary-tint: #b0d4a9;
+
+    --ion-color-secondary: #8fbc95;
+    --ion-color-secondary-rgb: 143, 188, 149;
+    --ion-color-secondary-contrast: #14201a;
+    --ion-color-secondary-contrast-rgb: 20, 32, 26;
+    --ion-color-secondary-shade: #7ea583;
+    --ion-color-secondary-tint: #9ac3a0;
+
+    --ion-color-tertiary: #e7b38c;
+    --ion-color-tertiary-rgb: 231, 179, 140;
+    --ion-color-tertiary-contrast: #2b1a0e;
+    --ion-color-tertiary-contrast-rgb: 43, 26, 14;
+    --ion-color-tertiary-shade: #cb9e7b;
+    --ion-color-tertiary-tint: #e9bb98;
+
+    --ion-color-danger: #e08a7e;
+    --ion-color-danger-rgb: 224, 138, 126;
+    --ion-color-danger-contrast: #1a0f0d;
+    --ion-color-danger-contrast-rgb: 26, 15, 13;
+    --ion-color-danger-shade: #c57a6f;
+    --ion-color-danger-tint: #e3968b;
+
+    --ion-color-medium: #9aa69c;
+    --ion-color-medium-rgb: 154, 166, 156;
+    --ion-color-medium-contrast: #14201a;
+    --ion-color-medium-contrast-rgb: 20, 32, 26;
+    --ion-color-medium-shade: #879289;
+    --ion-color-medium-tint: #a4afa6;
+
+    --ion-color-light: #1e2a22;
+    --ion-color-light-rgb: 30, 42, 34;
+    --ion-color-light-contrast: #f1ecdd;
+    --ion-color-light-contrast-rgb: 241, 236, 221;
+    --ion-color-light-shade: #1a251e;
+    --ion-color-light-tint: #353f38;
+  }

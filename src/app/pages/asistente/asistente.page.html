@@ -1,0 +1,129 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="solo-movil">
+    <div class="cabecera">
+      <app-pupi estado="contento" [tamano]="40" [animado]="false" [interactivo]="true" />
+      <div>
+        <h1>Pupi</h1>
+        <p>Tu compañero del semestre</p>
+      </div>
+    </div>
+    <ion-buttons slot="end">
+      <ion-button (click)="borrar()" [disabled]="!mensajes().length" aria-label="Borrar conversación">
+        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <!-- Computadora: encabezado con ola, como el resto de las pantallas -->
+  <app-ola class="solo-escritorio">
+    <div class="encabezado">
+      <span class="etiqueta">Platica con Pupi</span>
+      <div class="encabezado__fila">
+        <app-pupi estado="contento" [tamano]="44" [animado]="false" [interactivo]="true" />
+        <h1>Tu compañero del semestre</h1>
+      </div>
+      <ion-button
+        fill="clear"
+        size="small"
+        (click)="borrar()"
+        [disabled]="!mensajes().length"
+        aria-label="Borrar conversación"
+      >
+        <ion-icon slot="start" name="trash-outline"></ion-icon>
+        Borrar conversación
+      </ion-button>
+    </div>
+  </app-ola>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="chat">
+    <aside class="aviso-uso" aria-label="Qué es Pupi">
+      <ion-icon name="information-circle-outline" aria-hidden="true"></ion-icon>
+      <p>
+        <strong>Pupi no es una inteligencia artificial.</strong>
+        Es un asistente automático que reconoce temas y usa tus check-ins y tu agenda para darte ideas y consejos.
+        No sustituye la ayuda de un profesional.
+      </p>
+    </aside>
+
+    @if (cargando()) {
+      <div class="estado"><ion-spinner name="dots"></ion-spinner></div>
+    } @else if (sinConexion()) {
+      <div class="estado">
+        <app-pupi estado="cansado" [tamano]="80" />
+        <p>Pupi necesita conexión a internet para platicar contigo.</p>
+        <ion-button fill="outline" (click)="cargar()">
+          <ion-icon slot="start" name="refresh-outline"></ion-icon>
+          Reintentar
+        </ion-button>
+      </div>
+    } @else {
+      <ol class="mensajes" aria-live="polite">
+        @for (m of mensajes(); track m.id) {
+          <li class="mensaje" [class.mensaje--usuario]="m.rol === 'usuario'">
+            @if (m.rol === 'asistente') {
+              <app-pupi class="mensaje__avatar" estado="contento" etapa="semilla" [tamano]="30" [animado]="false" />
+            }
+            <div class="mensaje__cuerpo">
+              <p class="burbuja">{{ m.texto }}</p>
+
+              @if (m.id === ultimoAsistenteId() && m.acciones.length && !escribiendo()) {
+                <div class="acciones">
+                  @for (a of m.acciones; track a.texto) {
+                    <button
+                      type="button"
+                      class="accion"
+                      [class.accion--enlace]="a.tipo === 'enlace'"
+                      (click)="usarAccion(a)"
+                    >
+                      {{ a.texto }}
+                      @if (a.tipo === 'enlace') {
+                        <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+                      }
+                    </button>
+                  }
+                </div>
+              }
+            </div>
+          </li>
+        }
+        @if (escribiendo()) {
+          <li class="mensaje">
+            <app-pupi class="mensaje__avatar" estado="tranquilo" etapa="semilla" [tamano]="30" [animado]="false" />
+            <p class="burbuja burbuja--escribiendo" aria-label="Pupi está escribiendo">
+              <ion-spinner name="dots"></ion-spinner>
+            </p>
+          </li>
+        }
+      </ol>
+    }
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <div class="entrada">
+      <ion-textarea
+        [formControl]="texto"
+        placeholder="Cuéntale a Pupi cómo te sientes…"
+        aria-label="Mensaje para Pupi"
+        [autoGrow]="true"
+        [rows]="1"
+        [maxlength]="maxCaracteres"
+        (keydown)="alPresionarTecla($event)"
+      ></ion-textarea>
+      <ion-button
+        shape="round"
+        (click)="enviarTexto()"
+        [disabled]="texto.invalid || escribiendo() || sinConexion()"
+        aria-label="Enviar"
+      >
+        <ion-icon slot="icon-only" name="send"></ion-icon>
+      </ion-button>
+    </div>
+    @if (texto.value.length > maxCaracteres - 100) {
+      <p class="contador">{{ texto.value.length }} / {{ maxCaracteres }}</p>
+    }
+  </ion-toolbar>
+</ion-footer>

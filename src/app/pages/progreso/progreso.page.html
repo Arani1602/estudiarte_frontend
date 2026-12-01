@@ -1,0 +1,216 @@
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="cargar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <app-ola>
+    <header class="encabezado">
+      <span class="etiqueta">Mi progreso</span>
+      <h1>¿Cómo has estado?</h1>
+      <ion-segment [value]="periodo()" (ionChange)="cambiarPeriodo($event.detail.value)">
+        <ion-segment-button value="semana"><ion-label>Última semana</ion-label></ion-segment-button>
+        <ion-segment-button value="mes"><ion-label>Último mes</ion-label></ion-segment-button>
+      </ion-segment>
+    </header>
+  </app-ola>
+
+  <div class="contenedor">
+    @if (cargando()) {
+      <div class="estado"><ion-spinner name="crescent"></ion-spinner></div>
+    } @else if (errorCarga()) {
+      <div class="estado">
+        <p>No pudimos cargar tu progreso. Revisa tu conexión.</p>
+        <ion-button fill="outline" (click)="cargar()">
+          <ion-icon slot="start" name="refresh-outline"></ion-icon>
+          Reintentar
+        </ion-button>
+      </div>
+    } @else if (datos(); as d) {
+      @if (d.total_checkins === 0) {
+        <div class="estado">
+          <app-pupi estado="tranquilo" etapa="semilla" [tamano]="90" />
+          <p><strong>Aún no hay datos en este periodo.</strong></p>
+          <p>Haz tu check-in diario para empezar a ver cómo te has sentido.</p>
+          <ion-button routerLink="/tabs/checkin">Hacer check-in</ion-button>
+        </div>
+      } @else {
+        <!-- Cifras principales -->
+        <section class="cifras">
+          <div class="cifra">
+            <span class="cifra__valor">{{ d.promedio_animo }}</span>
+            <span class="cifra__etiqueta">Ánimo (de 5)</span>
+          </div>
+          <div class="cifra">
+            <span class="cifra__valor">{{ d.promedio_sueno }} h</span>
+            <span class="cifra__etiqueta">Sueño promedio</span>
+          </div>
+          <div class="cifra">
+            <span class="cifra__valor">{{ d.total_checkins }}/{{ d.dias.length }}</span>
+            <span class="cifra__etiqueta">Días registrados</span>
+          </div>
+        </section>
+
+        @if (d.minutos_estudio > 0 || d.pendientes_completados > 0) {
+          <section class="logros-estudio">
+            @if (d.minutos_estudio > 0) {
+              <p>
+                <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+                <span><strong>{{ tiempo(d.minutos_estudio) }}</strong> de estudio enfocado</span>
+              </p>
+            }
+            @if (d.pendientes_completados > 0) {
+              <p>
+                <ion-icon name="checkmark-done-outline" aria-hidden="true"></ion-icon>
+                <span>
+                  <strong>{{ d.pendientes_completados }}</strong>
+                  {{ d.pendientes_completados === 1 ? 'pendiente completado' : 'pendientes completados' }}
+                </span>
+              </p>
+            }
+          </section>
+        }
+
+        @if (d.periodo === 'semana') {
+          <button type="button" class="ver-historia" (click)="abrirHistoria(d)">
+            <ion-icon name="play-circle" aria-hidden="true"></ion-icon>
+            Ver mi semana como historia
+          </button>
+        }
+
+        <!-- Ánimo por día -->
+        <section class="bloque">
+          <h2>Tu ánimo día a día</h2>
+          <p class="detalle" aria-live="polite">
+            {{ seleccion() ? descripcionBarra(seleccion()!) : 'Toca una barra para ver el detalle.' }}
+          </p>
+          <div class="grafica" [class.grafica--mes]="d.periodo === 'mes'" role="img" aria-label="Gráfica de ánimo por día">
+            <div class="grafica__guias" aria-hidden="true">
+              @for (v of [5, 3, 1]; track v) {
+                <span [style.bottom.%]="v * 20">{{ v }}</span>
+              }
+            </div>
+            <div class="grafica__barras">
+              <div class="grafica__lineas" aria-hidden="true">
+                @for (v of [5, 3, 1]; track v) {
+                  <span [style.bottom.%]="v * 20"></span>
+                }
+              </div>
+              @for (b of barras(); track b.fecha) {
+                <button
+                  type="button"
+                  class="columna"
+                  [class.columna--activa]="seleccion()?.fecha === b.fecha"
+                  [attr.aria-label]="descripcionBarra(b)"
+                  (click)="seleccionar(b)"
+                >
+                  <span class="columna__area">
+                    @if (b.animo !== null) {
+                      <span class="columna__barra" [style.height.%]="b.alto"></span>
+                    } @else {
+                      <span class="columna__vacia"></span>
+                    }
+                  </span>
+                  <span class="columna__eje">{{ b.etiqueta }}</span>
+                </button>
+              }
+            </div>
+          </div>
+
+          <!-- Alternativa accesible en tabla -->
+          <table class="solo-lectores">
+            <caption>Ánimo y sueño por día</caption>
+            <tr><th>Día</th><th>Ánimo (1 a 5)</th><th>Horas de sueño</th></tr>
+            @for (b of barras(); track b.fecha) {
+              <tr><td>{{ b.fecha }}</td><td>{{ b.animo ?? 'Sin registro' }}</td><td>{{ b.horas ?? '—' }}</td></tr>
+            }
+          </table>
+        </section>
+
+        <!-- Mapa de ánimo del mes -->
+        <section class="bloque">
+          <app-mapa-animo />
+        </section>
+
+        <!-- Hallazgos -->
+        @if (d.hallazgos.length) {
+          <section class="bloque">
+            <h2>Lo que descubrimos</h2>
+            <ul class="hallazgos">
+              @for (h of d.hallazgos; track h.texto) {
+                <li>
+                  <ion-icon [name]="iconoHallazgo(h.tipo)" aria-hidden="true"></ion-icon>
+                  <span>{{ h.texto }}</span>
+                </li>
+              }
+            </ul>
+          </section>
+        } @else if (d.total_checkins < 3) {
+          <p class="nota">Registra al menos 3 check-ins en este periodo para ver tus primeros hallazgos.</p>
+        }
+
+        <!-- Factores -->
+        @if (d.factores.length) {
+          <section class="bloque">
+            <h2>Lo que más influye</h2>
+            <ul class="filas">
+              @for (f of d.factores.slice(0, 6); track f.clave) {
+                <li class="fila">
+                  <span class="fila__nombre">{{ f.nombre }}</span>
+                  <span class="fila__pista">
+                    <span class="fila__barra" [style.width.%]="porcentaje(f.veces, maxFactor())"></span>
+                  </span>
+                  <span class="fila__valor">{{ f.veces }} {{ f.veces === 1 ? 'vez' : 'veces' }}</span>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+
+        <!-- Sueño y ánimo -->
+        <section class="bloque">
+          <h2>Sueño y ánimo</h2>
+          <p class="nota">Ánimo promedio según las horas que dormiste.</p>
+          <ul class="filas">
+            @for (s of d.sueno; track s.clave) {
+              <li class="fila">
+                <span class="fila__nombre">{{ s.etiqueta }}</span>
+                <span class="fila__pista">
+                  <span class="fila__barra" [style.width.%]="porcentaje(s.animo_promedio, 5)"></span>
+                </span>
+                <span class="fila__valor">
+                  @if (s.animo_promedio !== null) {
+                    {{ s.animo_promedio }} <small>({{ s.checkins }} d)</small>
+                  } @else {
+                    <small>Sin datos</small>
+                  }
+                </span>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <!-- Carga académica -->
+        <section class="bloque">
+          <h2>Carga académica y ánimo</h2>
+          <p class="nota">Ánimo promedio en días con carga (un examen, entrega o exposición ese día o en los 2 siguientes) y sin ella.</p>
+          <ul class="filas">
+            <li class="fila">
+              <span class="fila__nombre">Con carga</span>
+              <span class="fila__pista">
+                <span class="fila__barra" [style.width.%]="porcentaje(d.carga.con_pendientes.animo_promedio, 5)"></span>
+              </span>
+              <span class="fila__valor">{{ d.carga.con_pendientes.animo_promedio ?? '—' }}</span>
+            </li>
+            <li class="fila">
+              <span class="fila__nombre">Sin carga</span>
+              <span class="fila__pista">
+                <span class="fila__barra" [style.width.%]="porcentaje(d.carga.sin_pendientes.animo_promedio, 5)"></span>
+              </span>
+              <span class="fila__valor">{{ d.carga.sin_pendientes.animo_promedio ?? '—' }}</span>
+            </li>
+          </ul>
+        </section>
+      }
+    }
+  </div>
+</ion-content>

@@ -1,0 +1,56 @@
+<ion-content class="auth">
+  <div class="auth__marco">
+  <app-ola class="ola-lateral">
+    <header class="auth__marca">
+      <app-pupi estado="feliz" etapa="planta" [tamano]="110" [interactivo]="true" />
+      <h1>EstudiArte</h1>
+      <p>El arte de cuidarte mientras estudias</p>
+    </header>
+  </app-ola>
+
+  <div class="auth__contenedor">
+    <form class="auth__tarjeta" [formGroup]="form" (ngSubmit)="iniciarSesion()" novalidate>
+      <h2>¡Hola de nuevo!</h2>
+      <p class="auth__subtitulo">Pupi te estaba esperando.</p>
+
+      <ion-input
+        formControlName="correo"
+        type="email"
+        inputmode="email"
+        autocomplete="email"
+        label="Correo electrónico"
+        labelPlacement="floating"
+        fill="outline"
+        [maxlength]="120"
+        [errorText]="mensajeError(form.controls.correo, 'correo electrónico')"
+      ></ion-input>
+
+      <ion-input
+        formControlName="password"
+        type="password"
+        autocomplete="current-password"
+        label="Contraseña"
+        labelPlacement="floating"
+        fill="outline"
+        [maxlength]="72"
+        [errorText]="mensajeError(form.controls.password, 'contraseña')"
+      >
+        <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+      </ion-input>
+
+      <ion-button type="submit" expand="block" [disabled]="enviando()">
+        @if (enviando()) {
+          <ion-spinner name="crescent"></ion-spinner>
+        } @else {
+          Entrar
+        }
+      </ion-button>
+    </form>
+
+    <p class="auth__cambio">
+      ¿Aún no tienes cuenta?
+      <a routerLink="/registro">Regístrate</a>
+    </p>
+  </div>
+  </div>
+</ion-content>

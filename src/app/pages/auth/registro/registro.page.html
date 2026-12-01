@@ -1,0 +1,116 @@
+<ion-content class="auth">
+  <div class="auth__marco">
+  <app-ola class="ola-lateral">
+    <header class="auth__marca auth__marca--compacta">
+      <app-pupi estado="contento" etapa="semilla" [tamano]="84" />
+      <h1>Crea tu cuenta</h1>
+      <p>Pupi te acompañará durante tu semestre</p>
+    </header>
+  </app-ola>
+
+  <div class="auth__contenedor">
+
+    <form class="auth__tarjeta" [formGroup]="form" (ngSubmit)="registrarse()" novalidate>
+      <ion-input
+        formControlName="nombre"
+        autocomplete="name"
+        autocapitalize="words"
+        label="Nombre"
+        labelPlacement="floating"
+        fill="outline"
+        [maxlength]="80"
+        [errorText]="mensajeError(form.controls.nombre, 'nombre')"
+      ></ion-input>
+
+      <ion-input
+        formControlName="correo"
+        type="email"
+        inputmode="email"
+        autocomplete="email"
+        label="Correo electrónico"
+        labelPlacement="floating"
+        fill="outline"
+        [maxlength]="120"
+        [errorText]="mensajeError(form.controls.correo, 'correo electrónico')"
+      ></ion-input>
+
+      <div class="auth__fila">
+        <ion-input
+          class="auth__carrera"
+          formControlName="carrera"
+          label="Carrera"
+          labelPlacement="floating"
+          fill="outline"
+          [maxlength]="100"
+          [errorText]="mensajeError(form.controls.carrera, 'carrera')"
+        ></ion-input>
+
+        <div class="auth__semestre">
+          <ion-select
+            formControlName="semestre"
+            label="Semestre"
+            labelPlacement="floating"
+            fill="outline"
+            interface="popover"
+            [errorText]="mensajeError(form.controls.semestre, 'semestre')"
+          >
+            @for (s of semestres; track s) {
+              <ion-select-option [value]="s">{{ s }}°</ion-select-option>
+            }
+          </ion-select>
+        </div>
+      </div>
+
+      <ion-input
+        formControlName="password"
+        type="password"
+        autocomplete="new-password"
+        label="Contraseña"
+        labelPlacement="floating"
+        fill="outline"
+        [maxlength]="72"
+        helperText="Mínimo 8 caracteres, con mayúscula, minúscula y número."
+        [errorText]="mensajeError(form.controls.password, 'contraseña')"
+      >
+        <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+      </ion-input>
+
+      <ion-input
+        formControlName="password_confirmacion"
+        type="password"
+        autocomplete="new-password"
+        label="Confirmar contraseña"
+        labelPlacement="floating"
+        fill="outline"
+        [maxlength]="72"
+        [errorText]="mensajeError(form.controls.password_confirmacion, 'confirmación de contraseña')"
+      >
+        <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+      </ion-input>
+
+      <div class="auth__aviso">
+        <ion-checkbox formControlName="acepta_aviso" labelPlacement="end" justify="start">
+          Entiendo que EstudiArte es una herramienta de bienestar y
+          <strong>no sustituye la atención de un profesional</strong>.
+        </ion-checkbox>
+        @if (form.controls.acepta_aviso.touched && form.controls.acepta_aviso.invalid) {
+          <ion-note color="danger">{{ mensajeError(form.controls.acepta_aviso, 'el aviso de uso') }}</ion-note>
+        }
+      </div>
+
+      <ion-button type="submit" expand="block" [disabled]="enviando()">
+        @if (enviando()) {
+          <ion-spinner name="crescent"></ion-spinner>
+        } @else {
+          Crear cuenta
+        }
+      </ion-button>
+    </form>
+
+    <p class="auth__cambio">
+      ¿Ya tienes cuenta?
+      <a routerLink="/login">Inicia sesión</a>
+    </p>
+  </div>
+  </div>
+</ion-content>

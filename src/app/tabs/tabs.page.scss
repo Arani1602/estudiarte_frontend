@@ -1,0 +1,101 @@
+ion-tab-bar {
+  --background: var(--ea-barra);
+  --border: none;
+  height: 64px;
+  width: calc(100% - 24px);
+  max-width: 520px;
+  margin: 0 auto calc(10px + var(--ion-safe-area-bottom, 0px));
+  padding: 0 4px;
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--ea-borde);
+  overflow: visible;
+  contain: none;
+}
+
+ion-tab-button {
+  --background: transparent;
+  --color: color-mix(in srgb, var(--ea-barra-texto) 60%, transparent);
+  --color-selected: var(--ea-barra-texto);
+  --padding-start: 0;
+  --padding-end: 0;
+  min-width: 0;
+  overflow: visible;
+
+  ion-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  ion-icon {
+    font-size: 22px;
+  }
+
+  .icono-activo {
+    display: none;
+  }
+
+  &.tab-selected {
+    .icono-activo {
+      display: block;
+    }
+
+    .icono-inactivo {
+      display: none;
+    }
+  }
+}
+
+// Botón central de check-in, elevado sobre la barra
+.central {
+  // El botón interno de Ionic recorta su contenido; el círculo debe sobresalir
+  &::part(native) {
+    overflow: visible;
+  }
+
+  ion-label {
+    margin-top: 4px;
+  }
+}
+
+.central__circulo {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-top: -26px;
+  border-radius: 50%;
+  border: 4px solid var(--ea-fondo);
+  background: var(--ea-salvia);
+  color: var(--ea-texto);
+
+  ion-icon {
+    font-size: 26px;
+  }
+}
+
+.central.tab-selected .central__circulo {
+  background: var(--ea-durazno);
+  color: var(--ea-durazno-texto);
+}
+
+// Pantallas muy angostas: etiquetas más pequeñas para que quepan las 5 pestañas
+@media (max-width: 360px) {
+  ion-tab-bar {
+    width: calc(100% - 16px);
+  }
+
+  ion-tab-button ion-label {
+    font-size: 0.6rem;
+  }
+}
+
+// =====================================================================
+//  Computadora: la barra se cambia por el menú lateral (MenuLateralComponent)
+// =====================================================================
+@media (min-width: 992px) {
+  ion-tab-bar {
+    display: none;
+  }
+}

@@ -1,0 +1,92 @@
+<section class="respiracion">
+  <div class="tecnicas" role="radiogroup" aria-label="Técnica de respiración">
+    @for (t of tecnicas; track t.clave) {
+      <button
+        type="button"
+        role="radio"
+        class="tecnica"
+        [class.tecnica--activa]="tecnica().clave === t.clave"
+        [attr.aria-checked]="tecnica().clave === t.clave"
+        [disabled]="estado() === 'corriendo'"
+        (click)="elegirTecnica(t.clave)"
+      >
+        {{ t.nombre }}
+      </button>
+    }
+  </div>
+
+  <p class="descripcion">{{ tecnica().descripcion }}</p>
+
+  <!-- Círculo que respira alrededor de Pupi -->
+  <div class="escenario" aria-hidden="true">
+    <div class="circulo circulo--fondo"></div>
+    <div class="circulo" [style.transform]="'scale(' + escala() + ')'"></div>
+    <app-pupi
+      class="escenario__pupi"
+      [estado]="estado() === 'terminado' ? 'feliz' : 'tranquilo'"
+      etapa="planta"
+      [tamano]="84"
+      [animado]="estado() !== 'corriendo'"
+    />
+  </div>
+
+  <div class="indicacion">
+    @switch (estado()) {
+      @case ('listo') {
+        <span class="indicacion__texto">Cuando estés listo</span>
+      }
+      @case ('terminado') {
+        <span class="indicacion__texto">¡Muy bien!</span>
+      }
+      @default {
+        <span class="indicacion__texto">{{ paso().nombre }}</span>
+        <span class="indicacion__numero">{{ segundosRestantes() }}</span>
+      }
+    }
+  </div>
+
+  <!-- Texto para lectores de pantalla -->
+  <p class="solo-lectores" aria-live="polite">
+    @if (estado() === 'corriendo') {
+      {{ paso().nombre }}, {{ paso().segundos }} segundos
+    }
+  </p>
+
+  @if (estado() === 'listo' || estado() === 'terminado') {
+    @if (estado() === 'terminado') {
+      <p class="resultado">Completaste {{ totalCiclos() }} ciclos. ¿Cómo te sientes?</p>
+    }
+    <div class="ciclos">
+      <span>Ciclos</span>
+      <ion-segment [value]="totalCiclos()" (ionChange)="elegirCiclos($event.detail.value)">
+        @for (n of opcionesCiclos; track n) {
+          <ion-segment-button [value]="n"><ion-label>{{ n }}</ion-label></ion-segment-button>
+        }
+      </ion-segment>
+    </div>
+    <p class="duracion">Duración aproximada: {{ duracionTotal() }}</p>
+    <ion-button expand="block" (click)="iniciar()">
+      <ion-icon slot="start" name="play"></ion-icon>
+      {{ estado() === 'terminado' ? 'Repetir' : 'Comenzar' }}
+    </ion-button>
+  } @else {
+    <p class="progreso">Ciclo {{ ciclo() }} de {{ totalCiclos() }}</p>
+    <div class="controles">
+      @if (estado() === 'corriendo') {
+        <ion-button fill="outline" (click)="pausar()">
+          <ion-icon slot="start" name="pause"></ion-icon>
+          Pausar
+        </ion-button>
+      } @else {
+        <ion-button (click)="iniciar()">
+          <ion-icon slot="start" name="play"></ion-icon>
+          Continuar
+        </ion-button>
+      }
+      <ion-button fill="clear" color="medium" (click)="detener()">
+        <ion-icon slot="start" name="stop"></ion-icon>
+        Terminar
+      </ion-button>
+    </div>
+  }
+</section>

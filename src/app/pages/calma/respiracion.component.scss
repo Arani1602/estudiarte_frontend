@@ -1,0 +1,118 @@
+.respiracion {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.tecnicas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.tecnica {
+  padding: 10px 4px;
+  border: 2px solid transparent;
+  border-radius: var(--ea-radio-sm);
+  background: var(--ea-superficie);
+  color: var(--ea-texto);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+
+  &--activa {
+    border-color: var(--ea-bosque);
+    background: var(--ea-menta);
+  }
+
+  &:disabled:not(.tecnica--activa) {
+    opacity: 0.5;
+  }
+}
+
+.descripcion,
+.duracion,
+.progreso {
+  margin: 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--ea-texto-suave);
+}
+
+.resultado {
+  margin: 0;
+  text-align: center;
+  font-weight: 800;
+}
+
+.escenario {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(250px, 68vw);
+  aspect-ratio: 1;
+  margin: 4px auto 0;
+
+  &__pupi {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.circulo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--ea-salvia);
+  opacity: 0.7;
+  transform-origin: center;
+  will-change: transform;
+
+  &--fondo {
+    background: var(--ea-superficie);
+    opacity: 1;
+  }
+}
+
+.indicacion {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+
+  &__texto {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--ea-bosque);
+  }
+
+  &__numero {
+    font-size: 2rem;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.ciclos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  span {
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  ion-segment {
+    flex: 1;
+  }
+}
+
+.controles {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}

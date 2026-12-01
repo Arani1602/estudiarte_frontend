@@ -1,0 +1,73 @@
+<ion-content [fullscreen]="true">
+  <main class="bienvenida" (keydown)="tecla($event)" tabindex="-1">
+    <div class="bienvenida__marca">EstudiArte</div>
+
+    <section class="paso" aria-live="polite">
+      @switch (indice()) {
+        @case (0) {
+          <app-pupi [estado]="paso().estado" etapa="brote" accesorio="libro" [tamano]="150" [interactivo]="true" />
+          <p class="paso__hola">¡Hola, {{ nombre() }}!</p>
+        }
+        @case (1) {
+          <div class="etapas" aria-label="Pupi crece de semilla a graduado">
+            @for (e of etapas; track e) {
+              <app-pupi [estado]="paso().estado" [etapa]="e" [tamano]="64" [animado]="false" />
+            }
+          </div>
+        }
+        @case (2) {
+          <app-pupi [estado]="paso().estado" etapa="brote" [tamano]="130" />
+        }
+      }
+
+      <h1>{{ paso().titulo }}</h1>
+      <p class="paso__texto">{{ paso().texto }}</p>
+
+      @if (indice() === 1) {
+        <ul class="funciones">
+          @for (f of funciones; track f.icono) {
+            <li>
+              <ion-icon [name]="f.icono" aria-hidden="true"></ion-icon>
+              <span>{{ f.texto }}</span>
+            </li>
+          }
+        </ul>
+      }
+
+      @if (indice() === 2) {
+        <p class="privado">
+          <ion-icon name="lock-closed-outline" aria-hidden="true"></ion-icon>
+          Sin monitoreo, sin administradores mirando tus registros.
+        </p>
+      }
+    </section>
+
+    <div class="puntos" role="tablist" aria-label="Pasos de la bienvenida">
+      @for (p of pasos; track $index) {
+        <button
+          type="button"
+          role="tab"
+          class="punto"
+          [class.punto--activo]="$index === indice()"
+          [attr.aria-selected]="$index === indice()"
+          [attr.aria-label]="'Paso ' + ($index + 1) + ' de ' + pasos.length"
+          (click)="ir($index)"
+        ></button>
+      }
+    </div>
+
+    <div class="acciones">
+      @if (ultimo()) {
+        <ion-button expand="block" (click)="terminar('/tabs/checkin')">Hacer mi primer check-in</ion-button>
+        <ion-button expand="block" fill="clear" (click)="terminar('/tabs/inicio')">Ir al inicio</ion-button>
+      } @else {
+        <ion-button expand="block" (click)="siguiente()">Siguiente</ion-button>
+        @if (indice() > 0) {
+          <ion-button expand="block" fill="clear" (click)="anterior()">Atrás</ion-button>
+        } @else {
+          <ion-button expand="block" fill="clear" color="medium" (click)="terminar('/tabs/inicio')">Saltar</ion-button>
+        }
+      }
+    </div>
+  </main>
+</ion-content>
